@@ -54,14 +54,37 @@ body:has(.portfolio-for-fun) {
   background-color: transparent;
 }
 
-.sysf-card .sysf-card-text-wrapper {
-  opacity: 0;
-  transition: opacity 180ms ease;
+.sysf-card.sysf-card-box {
+  position: relative;
 }
 
-.sysf-card:hover .sysf-card-text-wrapper,
-.sysf-card:focus-visible .sysf-card-text-wrapper {
+.sysf-card-box .sysf-card-text-wrapper {
+  z-index: 1;
+  inset: 4px 0 0;
+  overflow: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.sysf-card-box .sysf-tagline {
+  margin-inline-end: 15px;
+}
+
+.sysf-card-box .image-10 {
+  transition:
+    opacity 350ms ease,
+    filter 350ms ease;
+}
+
+.sysf-card-box:is(:hover, :focus-visible) .sysf-card-text-wrapper {
   opacity: 1;
+  pointer-events: auto;
+}
+
+.sysf-card-box:is(:hover, :focus-visible) .image-10 {
+  opacity: 0.2;
+  filter: blur(3px);
 }
 
 @media (max-width: 767px) {
@@ -75,7 +98,9 @@ body:has(.portfolio-for-fun) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sysf-card .sysf-card-text-wrapper {
+  .sysf-card.sysf-card-box,
+  .sysf-card-box .sysf-card-text-wrapper,
+  .sysf-card-box .image-10 {
     transition: none;
   }
 }
