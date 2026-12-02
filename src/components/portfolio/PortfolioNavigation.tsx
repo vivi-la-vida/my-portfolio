@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { PortfolioImage } from "./PortfolioImage";
 import { portfolioLinks } from "./links";
 
@@ -270,7 +270,15 @@ function Navigation({ pathname }: { pathname: string }) {
   );
 }
 
-export function PortfolioNavigation() {
+function CurrentNavigation() {
   const pathname = usePathname();
   return <Navigation key={pathname} pathname={pathname} />;
+}
+
+export function PortfolioNavigation() {
+  return (
+    <Suspense fallback={<Navigation pathname="" />}>
+      <CurrentNavigation />
+    </Suspense>
+  );
 }

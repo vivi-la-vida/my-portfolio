@@ -44,7 +44,7 @@ async function CaseStudyContent({ params }: Props) {
 
   return (
     <div className={styles.layout}>
-      <ScrollProgressOutline sections={outline} />
+      <ScrollProgressOutline key={slug} sections={outline} />
       <div className={styles.content}>
         <ProjectHeroOverview project={project} />
         <ProjectCarousel images={project.carouselImages} />

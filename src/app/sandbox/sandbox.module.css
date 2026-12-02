@@ -175,7 +175,6 @@
   box-shadow: var(--photo-shadow);
   transform: translate(9%, 8%) rotate(9deg);
   transition: transform 400ms cubic-bezier(.3, .1, .2, 1);
-  pointer-events: none;
 }
 
 .photo:nth-child(2) {

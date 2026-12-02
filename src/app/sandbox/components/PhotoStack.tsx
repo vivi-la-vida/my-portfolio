@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import styles from "../sandbox.module.css";
 import type { Artwork } from "./artworks";
@@ -37,6 +37,7 @@ function photoMotion(element: HTMLElement, stack: DOMRect, closing = false) {
 }
 
 export function PhotoStack({ title, images }: { title: string; images: Artwork[] }) {
+  const dialogId = useId();
   const trigger = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const photos = useRef<Array<HTMLLIElement | null>>([]);
@@ -128,7 +129,9 @@ export function PhotoStack({ title, images }: { title: string; images: Artwork[]
         type="button"
         aria-haspopup="dialog"
         aria-label={`Open ${title}, ${images.length} images`}
-        onClick={() => {
+        {...{ commandfor: dialogId, command: "show-modal" }}
+        onClick={(event) => {
+          event.preventDefault();
           dialog.current?.showModal();
           setOpen(true);
         }}
@@ -141,9 +144,11 @@ export function PhotoStack({ title, images }: { title: string; images: Artwork[]
         <span className={styles.count} aria-hidden="true">{images.length}</span>
       </button>
       <dialog
+        id={dialogId}
         ref={dialog}
         className={styles.scene}
         aria-label={title}
+        suppressHydrationWarning
         onClose={() => {
           closing.current = false;
           setSelected(null);
@@ -165,58 +170,65 @@ export function PhotoStack({ title, images }: { title: string; images: Artwork[]
           move(event.key === "ArrowLeft" ? -1 : 1);
         }}
       >
-        <button className={styles.closeStack} type="button" onClick={() => void closeStack()}>
+        <button
+          className={styles.closeStack}
+          type="button"
+          {...{ commandfor: dialogId, command: "close" }}
+          onClick={(event) => {
+            event.preventDefault();
+            void closeStack();
+          }}
+        >
           Close stack
         </button>
-        {open && (
-          <div className={styles.stage}>
-            <ul className={styles.contactSheet} data-compact={images.length <= 2} inert={previewing}>
-              {images.map(({ src, srcSet, label }, index) => (
-                <li
-                  key={src}
-                  ref={(element) => { photos.current[index] = element; }}
-                  data-selected={selected === index}
-                  style={{
-                    "--recede-x": `${offsets[index]?.x ?? 0}px`,
-                    "--recede-y": `${offsets[index]?.y ?? 0}px`,
-                  } as CSSProperties}
+        <div className={styles.stage}>
+          <ul className={styles.contactSheet} data-compact={images.length <= 2} inert={previewing}>
+            {images.map(({ src, srcSet, label }, index) => (
+              <li
+                key={src}
+                ref={(element) => { photos.current[index] = element; }}
+                data-selected={selected === index}
+                style={{
+                  "--recede-x": `${offsets[index]?.x ?? 0}px`,
+                  "--recede-y": `${offsets[index]?.y ?? 0}px`,
+                } as CSSProperties}
+              >
+                <button
+                  className={styles.galleryPhoto}
+                  ref={(element) => { photoButtons.current[index] = element; }}
+                  type="button"
+                  onClick={() => focusPhoto(index)}
+                  aria-label={`View ${label}`}
                 >
-                  <button
-                    className={styles.galleryPhoto}
-                    ref={(element) => { photoButtons.current[index] = element; }}
-                    type="button"
-                    onClick={() => focusPhoto(index)}
-                    aria-label={`View ${label}`}
-                  >
-                    <PortfolioImage
-                      src={src}
-                      srcSet={srcSet}
-                      sizes="(max-width: 640px) 44vw, 280px"
-                      alt=""
-                    />
-                    <span>{label}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            {artwork && (
-              <div className={styles.preview}>
-                <button type="button" ref={back} onClick={showGallery}>
-                  Back to gallery
+                  <PortfolioImage
+                    src={src}
+                    srcSet={srcSet}
+                    sizes="(max-width: 640px) 44vw, 280px"
+                    alt=""
+                    loading="lazy"
+                  />
+                  <span>{label}</span>
                 </button>
-                <figure ref={preview} key={artwork.src} className={styles.previewPhoto}>
-                  <PortfolioImage src={artwork.src} alt={artwork.label} />
-                  <figcaption aria-live="polite">{artwork.label}</figcaption>
-                </figure>
-                <nav className={styles.previewActions} aria-label="Photo controls">
-                  <button type="button" onClick={() => move(-1)}>Previous</button>
-                  {artwork.href && <Link href={artwork.href}>View project</Link>}
-                  <button type="button" onClick={() => move(1)}>Next</button>
-                </nav>
-              </div>
-            )}
-          </div>
-        )}
+              </li>
+            ))}
+          </ul>
+          {artwork && (
+            <div className={styles.preview}>
+              <button type="button" ref={back} onClick={showGallery}>
+                Back to gallery
+              </button>
+              <figure ref={preview} key={artwork.src} className={styles.previewPhoto}>
+                <PortfolioImage src={artwork.src} alt={artwork.label} />
+                <figcaption aria-live="polite">{artwork.label}</figcaption>
+              </figure>
+              <nav className={styles.previewActions} aria-label="Photo controls">
+                <button type="button" onClick={() => move(-1)}>Previous</button>
+                {artwork.href && <Link href={artwork.href}>View project</Link>}
+                <button type="button" onClick={() => move(1)}>Next</button>
+              </nav>
+            </div>
+          )}
+        </div>
       </dialog>
     </>
   );

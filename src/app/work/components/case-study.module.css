@@ -174,8 +174,6 @@
 .track .trackFill {
   stroke: var(--color-ocean-hover);
   stroke-width: 4;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
   stroke-linecap: butt;
 }
 
