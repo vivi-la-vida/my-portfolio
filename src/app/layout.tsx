@@ -24,7 +24,7 @@ const nunitoSans = Nunito_Sans({
 
 export const metadata: Metadata = {
   icons: {
-    icon: { url: "/portfolio-icon.png", type: "image/png" },
+    icon: { url: `${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/portfolio-icon.png`, type: "image/png" },
     apple: `${assets}/671c6915417e32ecf0214e3d_logomini.jpg`,
   },
 };
