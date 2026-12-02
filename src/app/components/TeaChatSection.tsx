@@ -16,7 +16,7 @@ export function TeaChatSection() {
             </svg>
           </span>
         </h2>
-        <p>Feel free to reach out and get in touch! Always happy to chat, whether it's about games, journaling, or what food you like~</p>
+        <p>Feel free to reach out and get in touch! Always happy to chat, whether it&apos;s about games, journaling, or what food you like~</p>
         <SocialLinks className={styles.stamps} />
       </div>
     </section>
