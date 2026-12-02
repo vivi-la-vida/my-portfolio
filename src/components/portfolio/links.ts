@@ -1,6 +1,7 @@
 export const portfolioLinks = [
   { href: "/", label: "Home" },
-  { href: "/works", label: "Works" },
+  { href: "/work", label: "Work" },
   { href: "/sandbox", label: "Sandbox" },
   { href: "/about", label: "About" },
+  { href: "/resume", label: "Resume" },
 ];

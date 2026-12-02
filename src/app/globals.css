@@ -92,14 +92,8 @@ a:hover,
   color: var(--color-ocean-hover);
 }
 
-.rl_navbar1_menu .rl_navbar1_link:hover {
-  background-color: var(--color-ocean-tint);
-}
-
 .rl_navbar1_menu .rl_navbar1_link.w--current {
   color: var(--color-ocean-main);
-  text-decoration: underline;
-  text-underline-offset: .25em;
 }
 
 :is(a, button):focus-visible {
@@ -109,7 +103,7 @@ a:hover,
 
 .cf-navigation-4-container,
 .cf-navigation-4-container .cf-navigation-2-bar {
-  background-color: var(--color-surface-card);
+  background-color: transparent;
 }
 
 .rl_section_header62,
@@ -164,6 +158,65 @@ footer.footer {
   outline-offset: 2px;
 }
 
+.rl_navbar1_container .portfolio-brand {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .55rem;
+  width: auto;
+  color: var(--color-ink-primary);
+  font: 400 var(--type-small)/1.45 var(--font-heading);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.portfolio-brand-icon {
+  width: auto;
+  height: 2.5rem;
+}
+
+.rl_navbar1_menu.scribble-nav {
+  position: relative;
+  gap: 1.5rem;
+  margin-inline-end: .75rem;
+  overflow: visible;
+  background-color: transparent;
+}
+
+.scribble-nav > .scribble-nav-overlay {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.scribble-nav-overlay path {
+  fill: none;
+  stroke: var(--color-sunshine-deep);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.scribble-nav-overlay.scribble-nav-animated path {
+  transition:
+    stroke-dasharray 850ms cubic-bezier(0.25, 1, 0.5, 1),
+    stroke-dashoffset 850ms cubic-bezier(0.25, 1, 0.5, 1),
+    opacity 180ms ease;
+}
+
+.rl_navbar1_menu .scribble-nav-link {
+  position: relative;
+  z-index: 1;
+  width: auto;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
 .sysf-card.sysf-card-box {
   position: relative;
   background-color: var(--color-surface-card);
@@ -188,12 +241,14 @@ footer.footer {
     filter 350ms ease;
 }
 
-.sysf-card-box:is(:hover, :focus-visible) .sysf-card-text-wrapper {
+.dynamic-works-grid [data-expanded="true"] .sysf-card-text-wrapper,
+.sysf-card-box:focus-visible .sysf-card-text-wrapper {
   opacity: 1;
   pointer-events: auto;
 }
 
-.sysf-card-box:is(:hover, :focus-visible) .image-10 {
+.dynamic-works-grid [data-expanded="true"] .image-10,
+.sysf-card-box:focus-visible .image-10 {
   opacity: 0.2;
   filter: blur(3px);
 }
@@ -299,12 +354,29 @@ footer.footer {
 }
 
 @media (max-width: 767px) {
+  .footer-wrapper-three .footer-block-three {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5rem 1rem;
+    max-width: 100%;
+    margin-inline: 0;
+  }
+
+  .footer-block-three .footer-link-three {
+    width: auto;
+    margin-inline: 0;
+  }
+
   .w-nav[data-collapse="small"] .w-nav-menu.portfolio-menu-open {
     position: absolute;
     z-index: 10;
     inset: 100% 0 auto;
     display: grid;
-    background: var(--color-surface-card);
+    justify-items: center;
+    gap: 1rem;
+    margin-inline-end: 0;
+    padding-block: 1rem;
+    background: var(--color-bg-paper);
   }
 }
 
@@ -324,6 +396,10 @@ footer.footer {
   .sysf-card-box .image-10,
   .dynamic-works-grid,
   .dynamic-works-grid .sysf-card-box .sysf-card-text-wrapper {
+    transition: none;
+  }
+
+  .scribble-nav-overlay.scribble-nav-animated path {
     transition: none;
   }
 }
