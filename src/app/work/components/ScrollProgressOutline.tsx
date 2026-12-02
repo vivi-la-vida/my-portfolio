@@ -152,8 +152,8 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
 
   return (
     <aside ref={rail} className={styles.rail} aria-label="Project sections" style={{ "--outline-row-height": `${rowHeight}px` } as CSSProperties}>
-      <nav aria-label="On this page">
-        <p className={styles.railTitle}>On this page</p>
+      <nav aria-label="Project outline">
+        <a href="#" className={styles.railTitle}><span aria-hidden="true">↑ </span>Back to top</a>
         <div className={styles.railItems}>
           <svg viewBox={`0 0 38 ${sections.length * rowHeight}`} className={styles.track} aria-hidden="true">
             <path d={path} ref={track} className={styles.trackBase} />

@@ -43,7 +43,7 @@ const study: ProjectCaseStudy = {
       blocks: [{
         kind: "text",
         paragraphs: [
-          "Our 10-person student studio is developing To Be Seen as a capstone in Duke University’s Game Design, Development, and Innovation program. Treating the studio as a professional team meant sharing who we were as well as what we were building.",
+          "Our 9-person student studio is developing To Be Seen as a capstone in Duke University’s Game Design, Development, and Innovation program. Treating the studio as a professional team meant sharing who we were as well as what we were building.",
           "As we approached launch and met recruiters, developers, and publishers at industry events, we needed a destination they could revisit after a conversation. The site gives visitors a place to explore the game, follow development updates, and meet the team.",
         ],
       }],
@@ -73,39 +73,65 @@ const study: ProjectCaseStudy = {
     {
       id: "design-decisions",
       title: "Design Decisions",
-      blocks: [
-        {
-          kind: "split",
-          paragraphs: ["I looked at indie studio sites such as Gardens Interactive, then sketched layouts for Home, Game, About, and Contact. I used those sketches to prompt an initial ChatGPT mockup and built the first interactive prototype in Figma Make."],
-          image: {
-            src: `${images}/process-sketches.png`,
-            alt: "Hand-drawn wireframes for the home, game, studio, and contact pages",
-            caption: "Early sketches explored navigation, content hierarchy, and team and contact layouts.",
+      blocks: [{
+        kind: "bento",
+        tiles: [
+          {
+            title: "Sketching the site",
+            paragraphs: ["I looked at indie studio sites such as Gardens Interactive, then sketched Home, Game, About, and Contact. Those sketches guided the initial ChatGPT mockup and my first interactive prototype in Figma Make."],
+            images: [
+              {
+                src: `${images}/wireframes-core.webp`,
+                width: 1600,
+                height: 1076,
+                alt: "Four hand-drawn wireframes showing the Home, Games, and About layouts",
+                caption: "Early layouts for Home, Game, and About.",
+              },
+              {
+                src: `${images}/wireframes-team-contact.webp`,
+                width: 1600,
+                height: 656,
+                alt: "Hand-drawn layouts for team portraits and a contact page with social links and a form",
+                caption: "Ideas for introducing the team and getting in touch.",
+              },
+            ],
           },
-        },
-        {
-          kind: "split",
-          imageFirst: true,
-          paragraphs: ["The first version put most of the focus on To Be Seen. Since the domain belongs to the studio, I rebuilt Home around 2BD Studios and moved game-specific details to the Game page. That reduced repetition and gave the studio room to feature future titles."],
-          image: {
-            src: `${images}/process-v1-mockup.png`,
-            alt: "Tall single-page mockup using illustrated game scenery behind the content",
-            caption: "The game-first mockup from the first iteration.",
+          {
+            title: "From game to studio",
+            span: "tall",
+            paragraphs: ["The first version put To Be Seen at the center. After testing, I rebuilt Home around 2BD Studios and gave the game its own page, leaving room for future titles."],
+            images: [
+              {
+                src: `${images}/game-first-mockup.webp`,
+                width: 360,
+                height: 1080,
+                alt: "Tall single-page mockup with illustrated woodland scenery behind the game, team, and contact sections",
+                caption: "Version 1 put the game, team, and contact form on one page.",
+              },
+            ],
           },
-        },
-        {
-          kind: "split",
-          paragraphs: [
-            "I carried To Be Seen’s postcard motif into the team carousel and social icons through postage-stamp frames. The carousel presents nine team profiles.",
-            "I wrote a CSS design system to keep the AI-assisted layouts consistent, paired a handwritten display face with a rounded serif for body copy, and removed repetitive eyebrow labels.",
-          ],
-          image: {
-            src: `${images}/process-team-stamps.png`,
-            alt: "Nine team portraits displayed in postage-stamp frames",
-            caption: "Stamp-shaped portraits let visitors select individual team profiles.",
+          {
+            title: "Postage stamps",
+            paragraphs: ["I carried the game’s postcard motif into the team carousel and social links. A shared CSS design system kept those details consistent across pages, including a handwritten display face and rounded body type."],
+            images: [
+              {
+                src: `${images}/team-stamps.webp`,
+                width: 979,
+                height: 238,
+                alt: "Nine team portraits in postage-stamp frames with the selected portrait outlined in lavender",
+                caption: "Visitors select a stamp to explore a team profile.",
+              },
+              {
+                src: `${images}/contact-stamps.webp`,
+                width: 711,
+                height: 441,
+                alt: "Hand-drawn Instagram, LinkedIn, YouTube, Steam, and email icons on postage stamps",
+                caption: "The same stamp frames carry over to Contact.",
+              },
+            ],
           },
-        },
-      ],
+        ],
+      }],
     },
     {
       id: "final-experience",
@@ -113,18 +139,47 @@ const study: ProjectCaseStudy = {
       blocks: [
         {
           kind: "text",
-          paragraphs: [
-            "The final site has four focused pages. Home introduces the studio and teases the game. About explains the studio’s philosophy and lets visitors explore the team carousel. Game covers the story, mechanics, gameplay video, and Steam wishlist links. Contact opens a pre-filled email draft from an interactive postcard.",
-            "Separate routes made the code easier to maintain and encouraged reuse across buttons and cards. I reworked an early paperclip-style social banner into a postcard component with the same stamp icons used elsewhere on the site.",
-          ],
+          paragraphs: ["The final site has four focused pages. Home introduces 2BD Studios, About introduces the team, Game covers To Be Seen and its Steam wishlist, and Contact uses a postcard form to open a pre-filled email draft. Separate routes made it easier to reuse buttons and cards across pages."],
         },
         {
-          kind: "media",
-          image: {
-            src: `${images}/process-socials-comparison.png`,
-            alt: "Early paperclip-style social banner above the final postcard-style social component",
-            caption: "Before (top) and after (bottom). The postcard version brings the social links into the site’s shared visual style.",
-          },
+          kind: "bento",
+          tiles: [
+            {
+              title: "Paperclip banner",
+              images: [
+                {
+                  src: `${images}/social-paperclip.webp`,
+                  width: 1600,
+                  height: 707,
+                  alt: "A cream paper note held by a paperclip with LinkedIn, Instagram, and YouTube stamps",
+                },
+              ],
+            },
+            {
+              title: "Postcard draft",
+              images: [
+                {
+                  src: `${images}/social-postcard-draft.webp`,
+                  width: 1440,
+                  height: 459,
+                  alt: "A flat lavender postcard with follow text, a postmark, and four social stamps",
+                },
+              ],
+            },
+            {
+              title: "Final social postcard",
+              span: "wide",
+              paragraphs: ["I refined the banner into a layered postcard. Its postmark and four stamp links carry the same visual style as the team and contact pages."],
+              images: [
+                {
+                  src: `${images}/social-postcard-final.webp`,
+                  width: 1600,
+                  height: 472,
+                  alt: "The final Follow Us design with layered lavender postcards, a postmark, and four stamp links",
+                },
+              ],
+            },
+          ],
         },
       ],
     },

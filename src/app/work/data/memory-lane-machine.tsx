@@ -40,45 +40,32 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    {
-                      "The initial idea of this project was supposed to represent nostalgic items from my childhood, such as snacks or toys. However, I decided to include models that I previously made as a way to look back on the growth of my 3D modeling journey. This project was modeled and rendered in Fusion360, so no other software was used for animations or rendering. "
-                    }
-                  </p>
-                  <p>
-                    {
-                      "For an in depth documentation of the process of making this model, you can read it "
-                    }
-                    <a href="https://wp.nyu.edu/viviannamo/2023/05/03/week-14-final-project/">
-                      {"here"}
-                    </a>
-                    {"."}
-                  </p>
-                  <p>{"‍"}</p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-dyn-bind-empty w-richtext" />
-              </div>
-            </section>
-        ),
-      }],
-    },
-    {
-      id: "project-media-2",
-      title: "Project media",
-      blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div className="w-dyn-bind-empty w-video w-embed" />
-            </div>
-        ),
+        kind: "bento",
+        tiles: [
+          {
+            title: "Modeling the claw machine",
+            span: "wide",
+            content: (
+              <>
+                <p>
+                  {
+                    "The initial idea of this project was supposed to represent nostalgic items from my childhood, such as snacks or toys. However, I decided to include models that I previously made as a way to look back on the growth of my 3D modeling journey. This project was modeled and rendered in Fusion360, so no other software was used for animations or rendering. "
+                  }
+                </p>
+                <p>
+                  {
+                    "For an in depth documentation of the process of making this model, you can read it "
+                  }
+                  <a href="https://wp.nyu.edu/viviannamo/2023/05/03/week-14-final-project/">
+                    {"here"}
+                  </a>
+                  {"."}
+                </p>
+              </>
+            ),
+            images: [data.carouselImages[0]],
+          },
+        ],
       }],
     },
   ],

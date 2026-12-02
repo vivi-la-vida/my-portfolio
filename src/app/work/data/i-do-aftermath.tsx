@@ -1,4 +1,3 @@
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectCaseStudy } from "./types";
 
 const data = {
@@ -46,45 +45,26 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    {
-                      'A quick world building exercise based on the prompt "Aftermath Event". This prompt led me to think of the aftermath of a wedding. The story can be interpreted however the viewer wants to when looking at the images. However, in my mind I was imagining a messy breakup between the bride and groom on the wedding day. '
-                    }
-                  </p>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9fdc9e4091afdd653f96_672a9fd9fb2e11e29351321e_w2_aftermath-1.jpeg"
-                        loading="lazy"
-                      />
-                    </div>
-                  </figure>
-                  <p>{"‍"}</p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-dyn-bind-empty w-richtext" />
-              </div>
-            </section>
-        ),
-      }],
-    },
-    {
-      id: "project-media-2",
-      title: "Project media",
-      blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div className="w-dyn-bind-empty w-video w-embed" />
-            </div>
-        ),
+        kind: "bento",
+        tiles: [
+          {
+            title: "Telling the story through objects",
+            span: "wide",
+            content: (
+              <>
+                <p>
+                  {
+                    'A quick world building exercise based on the prompt "Aftermath Event". This prompt led me to think of the aftermath of a wedding. The story can be interpreted however the viewer wants to when looking at the images. However, in my mind I was imagining a messy breakup between the bride and groom on the wedding day. '
+                  }
+                </p>
+              </>
+            ),
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9fdc9e4091afdd653f96_672a9fd9fb2e11e29351321e_w2_aftermath-1.jpeg",
+              alt: "Rendered scene showing the aftermath of a wedding",
+            }],
+          },
+        ],
       }],
     },
   ],

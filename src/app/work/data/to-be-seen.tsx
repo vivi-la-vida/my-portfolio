@@ -49,10 +49,24 @@ export default {
     {
       id: "process",
       title: "Process",
-      blocks: [
-        { kind: "text", paragraphs: ["As the Creative Director on a 9 person team, I led the direction of the game from art, gameplay mechanics, and narrative. Aside from the overall game direction, I worked on level design, specifically the player flow for the levels in the In Between.", "I mapped the flow of the In-Between levels from sketches and top-down maps through blockout and polish."] },
-        { kind: "grid", images: data.carouselImages.slice(0, 2) },
-      ],
+      blocks: [{
+        kind: "bento",
+        tiles: [
+          {
+            title: "Creative direction",
+            paragraphs: ["As the Creative Director on a 9 person team, I led the direction of the game from art, gameplay mechanics, and narrative."],
+            images: [data.carouselImages[0]],
+          },
+          {
+            title: "Level design",
+            paragraphs: [
+              "Aside from the overall game direction, I worked on level design, specifically the player flow for the levels in the In Between.",
+              "I mapped the flow of the In-Between levels from sketches and top-down maps through blockout and polish.",
+            ],
+            images: [data.carouselImages[1]],
+          },
+        ],
+      }],
     },
     {
       id: "challenges",

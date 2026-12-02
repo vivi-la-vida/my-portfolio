@@ -1,4 +1,3 @@
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectCaseStudy } from "./types";
 
 const data = {
@@ -56,104 +55,81 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    <em>{"All Part of the Game "}</em>
-                    {
-                      "is a two player physical and digital immersive game experience exploring the use of video games to foster social connections. Utilizing physical interactions such as real-time tracking and live video feed to reflect movement in the virtual environment, the two players have to collaborate between a divided wall to complete four different levels via verbal cues. For full documentation, click "
+        kind: "bento",
+        tiles: [
+          {
+            title: "Physical and digital play",
+            content: (
+              <>
+                <p>
+                  <em>{"All Part of the Game "}</em>
+                  {
+                    "is a two player physical and digital immersive game experience exploring the use of video games to foster social connections. Utilizing physical interactions such as real-time tracking and live video feed to reflect movement in the virtual environment, the two players have to collaborate between a divided wall to complete four different levels via verbal cues. For full documentation, click "
+                  }
+                  <a
+                    href={
+                      "https://www.canva.com/design/DAF7RsZhllA/fqVHjb9Mn9Y9LzjnlJpJGA/view?utm_content=DAF7RsZhllA&utm_campaign=designshare&utm_medium=link&utm_source=editor"
                     }
-                    <a
-                      href={
-                        "https://www.canva.com/design/DAF7RsZhllA/fqVHjb9Mn9Y9LzjnlJpJGA/view?utm_content=DAF7RsZhllA&utm_campaign=designshare&utm_medium=link&utm_source=editor"
-                      }
-                    >
-                      {"here"}
-                    </a>
-                    {"."}
-                  </p>
-                  <p>
-                    {
-                      "My capstone project aimed to question how video games can go beyond traditional controller and screen based games, allowing people to collaborate between virtual space and reality. Through this I was inspired to create more projects that gamify experiences beyond entertainment."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "This project received the Capstone Distinction Award for Gaming and Play."
-                    }
-                  </p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    <strong>{"Learning Outcomes"}</strong>
-                  </p>
-                  <p>
-                    {
-                      "- Iteration through ideas while staying true to the core of the project, which was to create a multiplayer experience in both a virtual and physical space."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Problem solving by rapid prototyping areas like the multiplayer experience, networking, and playtesting the game."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Collaborating with mentors and advisors about the progress of the project, asking questions and understanding how to progress in the development stage."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Time management between other class commitments, scheduling advisor meetings, and steadily progressing the project."
-                    }
-                  </p>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f03d3813fbb579e9cb4aa_DSC01520-min.jpg"
-                        loading="lazy"
-                      />
-                    </div>
-                  </figure>
-                </div>
-              </div>
-            </section>
-        ),
+                  >
+                    {"here"}
+                  </a>
+                  {"."}
+                </p>
+                <p>
+                  {
+                    "My capstone project aimed to question how video games can go beyond traditional controller and screen based games, allowing people to collaborate between virtual space and reality. Through this I was inspired to create more projects that gamify experiences beyond entertainment."
+                  }
+                </p>
+                <p>
+                  {
+                    "This project received the Capstone Distinction Award for Gaming and Play."
+                  }
+                </p>
+              </>
+            ),
+            images: [data.carouselImages[0]],
+          },
+          {
+            title: "Learning Outcomes",
+            content: (
+              <>
+                <p>
+                  {
+                    "- Iteration through ideas while staying true to the core of the project, which was to create a multiplayer experience in both a virtual and physical space."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Problem solving by rapid prototyping areas like the multiplayer experience, networking, and playtesting the game."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Collaborating with mentors and advisors about the progress of the project, asking questions and understanding how to progress in the development stage."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Time management between other class commitments, scheduling advisor meetings, and steadily progressing the project."
+                  }
+                </p>
+              </>
+            ),
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f03d3813fbb579e9cb4aa_DSC01520-min.jpg",
+              alt: "Installation documentation",
+            }],
+          },
+        ],
       }],
     },
     {
       id: "project-media-2",
       title: "Project media",
       blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div
-                style={{ paddingTop: "56.20608899297424%" }}
-                className="w-video w-embed"
-              >
-                <iframe
-                  className="embedly-embed"
-                  src={
-                    "https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FLd1ueB3lhb8%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DLd1ueB3lhb8&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FLd1ueB3lhb8%2Fhqdefault.jpg&key=96f1f04c5f4143bcb0f2e68c87d65feb&type=text%2Fhtml&schema=youtube"
-                  }
-                  width="854"
-                  height="480"
-                  title="YouTube embed"
-                  allow="autoplay; fullscreen; encrypted-media; picture-in-picture;"
-                  allowFullScreen
-                  loading="lazy"
-                  style={{ border: 0 }}
-                />
-              </div>
-            </div>
-        ),
+        kind: "video",
+        title: "All Part of the Game project video",
+        src: "https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FLd1ueB3lhb8%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DLd1ueB3lhb8&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FLd1ueB3lhb8%2Fhqdefault.jpg&key=96f1f04c5f4143bcb0f2e68c87d65feb&type=text%2Fhtml&schema=youtube",
       }],
     },
   ],

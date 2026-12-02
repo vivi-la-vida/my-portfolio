@@ -1,4 +1,3 @@
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectCaseStudy } from "./types";
 
 const data = {
@@ -25,65 +24,43 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    {
-                      "Feed No Face 2.0 is a catching game where the player has to collect as many food items as they can before the timer runs out. In order to do so, the player has to position the No Face character where the food is located and press the button to eat. This project is a redesign of a purely digital game, adding physical interactions into the mix. Using a distance sensor and buttons, these interactions are translated into the digital game. "
-                    }
-                  </p>
-                  <p>
-                    {"For full documentation, click "}
-                    <a href="https://intro.nyuadim.com/2022/12/16/feed-no-face-2-0-final-documentation/">
-                      {"here"}
-                    </a>
-                    {"."}
-                  </p>
-                  <figure
-                    style={{ maxWidth: "600px" }}
-                    className="w-richtext-align-fullwidth w-richtext-figure-type-image"
-                  >
-                    <div>
-                      <PortfolioImage
-                        loading="lazy"
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9f7df53020e4df997629_671a9f7935910a338ec4e512_feed-no-face-ezgif.com-optimize.gif"
-                      />
-                    </div>
-                    <figcaption>{"Demo of the game"}</figcaption>
-                  </figure>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        loading="lazy"
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa1ab240a62e0d65f7bd8_672aa19d1653793d3e75f607_20221214_115308.jpeg"
-                      />
-                    </div>
-                    <figcaption>{"Hardware"}</figcaption>
-                  </figure>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-dyn-bind-empty w-richtext" />
-              </div>
-            </section>
-        ),
-      }],
-    },
-    {
-      id: "project-media-2",
-      title: "Project media",
-      blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div className="w-dyn-bind-empty w-video w-embed" />
-            </div>
-        ),
+        kind: "bento",
+        tiles: [
+          {
+            title: "Physical controls and gameplay",
+            span: "wide",
+            content: (
+              <>
+                <p>
+                  {
+                    "Feed No Face 2.0 is a catching game where the player has to collect as many food items as they can before the timer runs out. In order to do so, the player has to position the No Face character where the food is located and press the button to eat. This project is a redesign of a purely digital game, adding physical interactions into the mix. Using a distance sensor and buttons, these interactions are translated into the digital game. "
+                  }
+                </p>
+                <p>
+                  {"For full documentation, click "}
+                  <a href="https://intro.nyuadim.com/2022/12/16/feed-no-face-2-0-final-documentation/">
+                    {"here"}
+                  </a>
+                  {"."}
+                </p>
+              </>
+            ),
+          },
+          {
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9f7df53020e4df997629_671a9f7935910a338ec4e512_feed-no-face-ezgif.com-optimize.gif",
+              alt: "Animated demo of the catching game",
+              caption: "Demo of the game",
+            }],
+          },
+          {
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa1ab240a62e0d65f7bd8_672aa19d1653793d3e75f607_20221214_115308.jpeg",
+              alt: "Physical controller used for the game",
+              caption: "Hardware",
+            }],
+          },
+        ],
       }],
     },
   ],

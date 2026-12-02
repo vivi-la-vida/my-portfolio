@@ -164,6 +164,7 @@
 }
 
 .rail nav .railTitle {
+  display: inline-block;
   margin: 0 0 .5rem;
   font: 400 var(--type-accent)/1.2 var(--font-accent);
   letter-spacing: .03em;
@@ -470,6 +471,89 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
+.bentoContainer {
+  container-type: inline-size;
+}
+
+.bento,
+.bentoTile,
+.bentoImages {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.bentoTile {
+  align-content: start;
+  min-inline-size: 0;
+  padding: clamp(.85rem, 2cqi, 1.3rem);
+  border: var(--case-border);
+  border-radius: var(--case-radius);
+  background: var(--color-surface-card);
+  box-shadow: var(--case-shadow);
+}
+
+.bentoTile h3,
+.bentoTile p:last-child {
+  margin-block: 0;
+}
+
+.bentoTile h3 + p,
+.bentoTile p + p {
+  margin-block-start: .5rem;
+}
+
+.bentoTile .media {
+  border: 1px solid var(--color-ocean-tint);
+  border-radius: .5rem;
+  box-shadow: none;
+}
+
+.bentoImages {
+  align-items: start;
+}
+
+.bentoTile[data-span="tall"] .bentoImages {
+  inline-size: min(100%, 13rem);
+  justify-self: center;
+}
+
+@container (min-width: 38rem) {
+  .bentoImages[data-paired="true"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bento[data-has-tall-tile="false"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bentoTile[data-span="wide"] {
+    grid-column: 1 / -1;
+  }
+
+  .bentoTile[data-span="wide"]:has(> :nth-child(2)) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+    align-items: center;
+  }
+}
+
+@container (38rem <= width < 48rem) {
+  .bentoTile[data-span="tall"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 13rem);
+    align-items: center;
+  }
+}
+
+@container (min-width: 48rem) {
+  .bento[data-has-tall-tile="true"] {
+    grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+  }
+
+  .bentoTile[data-span="tall"] {
+    grid-row: span 2;
+  }
+}
+
 .callout {
   margin-inline: 0;
   padding: 1rem 1.35rem;
@@ -541,7 +625,6 @@
     background: var(--color-bg-paper);
   }
 
-  .rail nav .railTitle,
   .track {
     display: none;
   }
@@ -573,7 +656,7 @@
   }
 
   .content :is(section[id]) {
-    scroll-margin-top: 6rem;
+    scroll-margin-top: 9rem;
   }
 }
 
