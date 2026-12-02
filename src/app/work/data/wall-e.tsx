@@ -13,12 +13,8 @@ const data = {
     alt: "WALL-E",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9130258952c3b0ddc5c0_walle-final-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9130258952c3b0ddc5c0_walle-final-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9130258952c3b0ddc5c0_walle-final-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9130258952c3b0ddc5c0_walle-final-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a9130258952c3b0ddc5c0_walle-final.jpg 1920w"
   },
-  summary: {
-    overview: "A Fusion 360 model of WALL-E.",
-    process: "Modeled the robot as a solo CAD project.",
-    challenges: "Recreating a recognizable character in a CAD workflow.",
-    learningOutcomes: "Applied 3D modeling to a recognizable character form.",
-  },
+  overview:
+    "I modeled WALL-E as a solo project in Fusion 360. Recreating a familiar character challenged me to use CAD tools to capture the forms that make the robot recognizable and gave me practice applying those tools to character modeling.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa0ae07f86be967f71071_walle1.jpg",

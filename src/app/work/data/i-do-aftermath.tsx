@@ -13,12 +13,8 @@ const data = {
     alt: "I Do(?) Aftermath",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671ab5254e058fe285201371_w2_aftermath-0-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671ab5254e058fe285201371_w2_aftermath-0-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671ab5254e058fe285201371_w2_aftermath-0-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671ab5254e058fe285201371_w2_aftermath-0-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671ab5254e058fe285201371_w2_aftermath-0.jpg 1920w"
   },
-  summary: {
-    overview: "An Unreal Engine environment that asks what happened after a wedding.",
-    process: "Assembled and staged the scene in Unreal Engine using Quixel Bridge assets.",
-    challenges: "Suggesting an off-screen event through the environment alone.",
-    learningOutcomes: "Used the setting as the primary means of telling the story.",
-  },
+  overview:
+    "I staged the aftermath of a wedding in Unreal Engine using Quixel Bridge assets. The scene needed to suggest what had happened off-screen, so arranging the environment was the main storytelling work. The project gave me practice conveying an event through what visitors can see in the space.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9fbc77aaff87b28d5e25_w2_aftermath-4.jpg",

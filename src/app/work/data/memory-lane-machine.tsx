@@ -12,12 +12,8 @@ const data = {
     alt: "Memory Lane Machine",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a89e3e34cf5c7e0ebba1c_MemoryLane-1-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a89e3e34cf5c7e0ebba1c_MemoryLane-1-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a89e3e34cf5c7e0ebba1c_MemoryLane-1-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a89e3e34cf5c7e0ebba1c_MemoryLane-1.PNG 1280w"
   },
-  summary: {
-    overview: "A modeled claw machine that contains objects from earlier 3D modeling projects.",
-    process: "Modeled and rendered the machine and its contents in Fusion 360.",
-    challenges: "Bringing earlier models together into a cohesive scene.",
-    learningOutcomes: "Used the project to reflect on the progression of earlier modeling work.",
-  },
+  overview:
+    "I modeled and rendered a claw machine in Fusion 360, filling it with objects from earlier modeling projects. Bringing models made for different assignments into one cohesive scene gave me a way to revisit my past work and see how my approach to 3D modeling had changed.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a8f75b0663931419cc9c3_memory_machine.jpg",

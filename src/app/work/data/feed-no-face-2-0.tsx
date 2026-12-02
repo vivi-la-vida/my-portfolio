@@ -13,12 +13,8 @@ const data = {
     alt: "Feed No Face 2.0",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-2000.jpg 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-2600.jpg 2600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace-p-3200.jpg 3200w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a96efb25963cea8088dd7_FeedNoFace.jpg 3647w"
   },
-  summary: {
-    overview: "A catch-and-eat game that connects a physical controller to a digital game.",
-    process: "Built the physical interaction with Arduino and the on-screen experience with p5.js.",
-    challenges: "Making physical actions translate clearly into the game.",
-    learningOutcomes: "Combined electronics and creative coding in a single play experience.",
-  },
+  overview:
+    "Feed No Face 2.0 is a catch-and-eat game that players control through a physical interaction. I built the controller with Arduino and the on-screen game with p5.js. The project gave me practice connecting electronics to a game and making the effect of each physical action clear on screen.",
   carouselImages: []
 };
 

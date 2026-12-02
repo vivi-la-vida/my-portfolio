@@ -12,12 +12,8 @@ const data = {
     alt: "Overpriced",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696422bbefe1f7d7246d175b_Screenshot%202025-11-17%20111011-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696422bbefe1f7d7246d175b_Screenshot%202025-11-17%20111011-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696422bbefe1f7d7246d175b_Screenshot%202025-11-17%20111011-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696422bbefe1f7d7246d175b_Screenshot%202025-11-17%20111011-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696422bbefe1f7d7246d175b_Screenshot%202025-11-17%20111011-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696422bbefe1f7d7246d175b_Screenshot%202025-11-17%20111011.png 2540w"
   },
-  summary: {
-    overview: "A pay-to-win satire where progress depends on collecting Face Cards.",
-    process: "Designed levels, gathered and made assets, and recorded voice lines during a three-day jam.",
-    challenges: "Making levels intuitive and challenging within a short production window.",
-    learningOutcomes: "Practiced taking levels from draft to final and collaborating under time pressure.",
-  },
+  overview:
+    "Overpriced is a pay-to-win satire where every step forward costs Face Cards. During the three-day jam, I designed levels, sourced and made assets, and recorded voice lines. Getting a level from draft to playable under that deadline gave me practice collaborating quickly while designing challenges players could understand.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/69641d85e95d5e16d53a7144_Screenshot%202025-11-17%20111229.png",

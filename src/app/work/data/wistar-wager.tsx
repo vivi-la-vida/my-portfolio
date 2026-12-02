@@ -12,12 +12,8 @@ const data = {
     alt: "Wistar Wager",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/69657f2f1f3d10d8b26fe5b2_wistar-wager-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/69657f2f1f3d10d8b26fe5b2_wistar-wager-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/69657f2f1f3d10d8b26fe5b2_wistar-wager-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/69657f2f1f3d10d8b26fe5b2_wistar-wager.png 1489w"
   },
-  summary: {
-    overview: "A puzzle game about escaping a mysterious facility.",
-    process: "Contributed environment art, UI, and visual effects in Unreal Engine and collaborated through Perforce.",
-    challenges: "Making the environment fit the setting and integrating with teammates’ Blueprints.",
-    learningOutcomes: "Built custom materials and decals and gained experience with source control.",
-  },
+  overview:
+    "Wistar Wager follows a test subject trying to escape a mysterious facility. I worked on the environments, interface, and effects in Unreal Engine, creating materials and decals to fit the setting. Integrating my work with teammates’ Blueprints gave me practice collaborating through Perforce and building assets for a shared project.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6967e7b2e0cb066883981c6d_Screenshot%202026-01-13%20153033.png",

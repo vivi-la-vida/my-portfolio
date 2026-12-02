@@ -13,12 +13,8 @@ const data = {
     alt: "Grow Up",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1)-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1)-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1)-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1)-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1)-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1)-p-2600.png 2600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6904c756b7eacc67245447cb_Grow%20Up%20Title%20Slides(1)(1).png 3840w"
   },
-  summary: {
-    overview: "A VR game in which players enter distorted versions of familiar childhood media.",
-    process: "Worked on level design, UI, and project coordination using Unity and Meta Quest 3.",
-    challenges: "Making familiar environments support the game’s unsettling reinterpretation.",
-    learningOutcomes: "Practiced rigging character models and implementing animations.",
-  },
+  overview:
+    "Grow Up is a VR game that sends players into unsettling versions of familiar childhood TV shows and movies. Working in Unity for Meta Quest 3, I helped design the levels and interface while coordinating the project. The environments needed to feel familiar enough for the changes to register, and the project gave me practice rigging characters and implementing their animations.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/69640df9f22b9070765fdd38_Screenshot%202026-01-11%20154755.png",

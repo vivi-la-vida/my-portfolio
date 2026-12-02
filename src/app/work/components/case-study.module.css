@@ -43,8 +43,7 @@
 .heading h1,
 .heading p,
 .metadata dl,
-.overview h2,
-.overview h3 {
+.overview h2 {
   margin: 0;
 }
 
@@ -101,10 +100,6 @@
   line-height: 1.4;
 }
 
-.overview h3 {
-  margin-top: .7rem;
-}
-
 .overview p:last-child {
   margin-bottom: 0;
 }
@@ -142,7 +137,7 @@
   max-height: calc(100dvh - 2rem);
   overflow: auto;
   padding: .75rem .85rem 1rem .25rem;
-  border-inline-end: 2px solid var(--color-ocean-main);
+  border-inline-end: 2px solid var(--color-ocean-tint);
 }
 
 .rail nav .railTitle {
@@ -173,11 +168,15 @@
 
 .trackBase {
   stroke-dasharray: 3 5;
-  opacity: .65;
+  opacity: .45;
 }
 
-.trackFill {
-  stroke-dasharray: var(--section-progress) 1;
+.track .trackFill {
+  stroke: var(--color-ocean-hover);
+  stroke-width: 4;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  stroke-linecap: butt;
 }
 
 .track circle {
@@ -191,7 +190,13 @@
 }
 
 .trackArrow {
-  opacity: clamp(0, calc(var(--section-progress) * 20), 1);
+  opacity: 0;
+}
+
+.track .trackArrow[transform] {
+  opacity: 1;
+  stroke: var(--color-ocean-hover);
+  stroke-width: 3;
 }
 
 .rail ol {
@@ -213,9 +218,14 @@
   line-height: 1.25;
 }
 
-.rail a:hover,
-.rail a[aria-current] {
+.rail a:hover {
   color: var(--color-ocean-hover);
+  background: var(--color-ocean-tint);
+  border-radius: .35rem;
+}
+
+.rail ol a[aria-current="location"] {
+  color: var(--color-ink-primary);
   background: var(--color-ocean-tint);
   border-radius: .35rem;
 }
@@ -495,7 +505,7 @@
   }
 
   .content :is(section[id]) {
-    scroll-margin-top: 5rem;
+    scroll-margin-top: 6rem;
   }
 }
 

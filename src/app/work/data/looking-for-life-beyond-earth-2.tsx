@@ -13,12 +13,8 @@ const data = {
     alt: "B(I)OOM",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671164238894be064025ce45_Screenshot-2023-12-10-124123-1024x640-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671164238894be064025ce45_Screenshot-2023-12-10-124123-1024x640-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671164238894be064025ce45_Screenshot-2023-12-10-124123-1024x640.png 1024w"
   },
-  summary: {
-    overview: "A Three.js story about growth and overcoming challenges that responds to scrolling.",
-    process: "Built a scroll-driven sequence and used the visitor’s camera in the final scene.",
-    challenges: "Connecting the final camera interaction to the story’s metaphor.",
-    learningOutcomes: "Combined scroll-based storytelling with a personalized ending.",
-  },
+  overview:
+    "B(I)OOM is a Three.js story about overcoming challenges that unfolds as visitors scroll. In the final scene, I used the visitor’s camera to cast them as the sun and bring them into the story’s metaphor. Building toward that reveal taught me how to connect a personalized interaction to the narrative that precedes it.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9a5f5a8351a4013fc766_B(I)OOM-2.png",

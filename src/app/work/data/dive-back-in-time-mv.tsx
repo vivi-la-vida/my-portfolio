@@ -12,12 +12,8 @@ const data = {
     alt: "Dive Back in Time MV",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a93c0c2a61831ab0b1037_w6-MusicVideo-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a93c0c2a61831ab0b1037_w6-MusicVideo-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a93c0c2a61831ab0b1037_w6-MusicVideo-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a93c0c2a61831ab0b1037_w6-MusicVideo-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a93c0c2a61831ab0b1037_w6-MusicVideo-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671a93c0c2a61831ab0b1037_w6-MusicVideo.png 2393w"
   },
-  summary: {
-    overview: "An Unreal Engine music video about revisiting a memory and eventually letting it go.",
-    process: "Used a stormy room, a string of photos, and transitions into pictured moments to structure the video.",
-    challenges: "Expressing nostalgia and the passage of time through visual changes.",
-    learningOutcomes: "Used lighting, environments, and transitions to carry the story.",
-  },
+  overview:
+    "I made this music video in Unreal Engine to explore what it feels like to revisit a memory and let it go. A stormy room and a string of photos lead into scenes from the past. To show time moving forward without narration, I used changes in lighting, setting, and transitions to tell the story.",
   carouselImages: []
 };
 

@@ -27,12 +27,7 @@ export type ProjectCaseStudy = {
   timeline: string;
   tags?: string[];
   heroImage: ProjectImage;
-  summary: {
-    overview: string;
-    process: string;
-    challenges: string;
-    learningOutcomes: string;
-  };
+  overview: string;
   carouselImages: ProjectImage[];
   sections: ProcessSection[];
 };

@@ -13,12 +13,8 @@ const data = {
     alt: "Cook-Off Chaos",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671314751ca3d103681f1f29_Cook-Off_Chaos_2024-Jun-19_08-29-57PM-000_CustomizedView1263522598_jpg-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671314751ca3d103681f1f29_Cook-Off_Chaos_2024-Jun-19_08-29-57PM-000_CustomizedView1263522598_jpg-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671314751ca3d103681f1f29_Cook-Off_Chaos_2024-Jun-19_08-29-57PM-000_CustomizedView1263522598_jpg-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671314751ca3d103681f1f29_Cook-Off_Chaos_2024-Jun-19_08-29-57PM-000_CustomizedView1263522598_jpg-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671314751ca3d103681f1f29_Cook-Off_Chaos_2024-Jun-19_08-29-57PM-000_CustomizedView1263522598_jpg.jpg 1920w"
   },
-  summary: {
-    overview: "Chefs gather ingredients and race to serve three dishes in this tabletop game.",
-    process: "Designed and fabricated game components and revised the rules through playtesting.",
-    challenges: "Making a clear rulebook while balancing a game built around competing tasks.",
-    learningOutcomes: "Player feedback shaped both the rules and the physical design.",
-  },
+  overview:
+    "In Cook-Off Chaos, players race to gather ingredients and serve three dishes. I designed and fabricated components, then used playtests to see where the competing tasks made the rules hard to follow. Player feedback shaped the rulebook as well as the board, cards, and other pieces.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671aed105af1656d8b323c10_DSCF2132-1.JPG",

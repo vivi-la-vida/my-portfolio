@@ -12,12 +12,8 @@ const data = {
     alt: "To Be Seen",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152.png 2067w"
   },
-  summary: {
-    overview: "A wandering spirit explores the In-Between and relives family memories to find a way home.",
-    process: "Led a nine-person team across art, mechanics, and narrative, and developed the player flow for the third-person levels.",
-    challenges: "The levels needed to guide players through a shift from third-person exploration to first-person memories.",
-    learningOutcomes: "Mapped and polished level flow, implemented an audio subsystem, and built a spline tool to speed up level design."
-  },
+  overview:
+    "In To Be Seen, a wandering spirit searches for a way home by reliving family memories. I led a nine-person team across art, gameplay, and narrative, and designed the flow of the third-person levels to guide players into first-person memories. I took those levels from sketches through polish, built a spline tool to speed up that work, and implemented the game’s base audio subsystem.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5f9639ac8e2ffc6068ee1_TBSMenu-C2O6Vby3.png",

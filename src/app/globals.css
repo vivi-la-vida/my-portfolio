@@ -226,8 +226,8 @@ footer.footer {
   z-index: 1;
   inset: 4px 0 0;
   overflow: auto;
-  opacity: 0;
-  pointer-events: none;
+  opacity: var(--works-overlay-opacity, 0);
+  pointer-events: var(--works-overlay-pointer-events, none);
   transition: opacity 300ms ease;
 }
 
@@ -236,21 +236,29 @@ footer.footer {
 }
 
 .sysf-card-box .image-10 {
+  opacity: var(--works-image-opacity, 1);
+  filter: var(--works-image-filter, none);
   transition:
     opacity 350ms ease,
     filter 350ms ease;
 }
 
-.dynamic-works-grid [data-expanded="true"] .sysf-card-text-wrapper,
-.sysf-card-box:focus-visible .sysf-card-text-wrapper {
-  opacity: 1;
-  pointer-events: auto;
+.dynamic-works-grid > [role="listitem"]:has(> a:focus-visible) {
+  --works-overlay-opacity: 1;
+  --works-overlay-pointer-events: auto;
+  --works-image-opacity: .2;
+  --works-image-filter: blur(3px);
+  --works-overlay-offset: 0;
 }
 
-.dynamic-works-grid [data-expanded="true"] .image-10,
-.sysf-card-box:focus-visible .image-10 {
-  opacity: 0.2;
-  filter: blur(3px);
+@media (any-hover: hover) {
+  .dynamic-works-grid > [role="listitem"]:hover {
+    --works-overlay-opacity: 1;
+    --works-overlay-pointer-events: auto;
+    --works-image-opacity: .2;
+    --works-image-filter: blur(3px);
+    --works-overlay-offset: 0;
+  }
 }
 
 .works-gallery {
@@ -275,7 +283,6 @@ footer.footer {
   --works-grid-ease: cubic-bezier(0.25, 1, 0.5, 1);
   --works-grid-card-ratio: 16 / 9;
   --works-grid-column-count: 3;
-  --works-grid-row-count: var(--works-grid-desktop-row-count);
   --works-grid-tile-width: calc(
     (100cqw - (var(--works-grid-column-count) - 1) * var(--works-grid-gap))
     / var(--works-grid-column-count)
@@ -322,24 +329,10 @@ footer.footer {
 }
 
 .dynamic-works-grid .sysf-card-box .sysf-card-text-wrapper {
-  transform: translateY(6px);
+  transform: translateY(var(--works-overlay-offset, 6px));
   transition:
     opacity 300ms ease,
     transform 400ms var(--works-grid-ease);
-}
-
-.dynamic-works-grid [data-expanded="true"] .sysf-card-text-wrapper {
-  transform: translateY(0);
-}
-
-@media (max-width: 900px) {
-  .dynamic-works-grid {
-    --works-grid-column-count: 2;
-    --works-grid-row-count: var(--works-grid-tablet-row-count);
-
-    grid-template-columns: var(--works-grid-tablet-columns);
-    grid-template-rows: var(--works-grid-tablet-rows);
-  }
 }
 
 @media (max-width: 540px) {

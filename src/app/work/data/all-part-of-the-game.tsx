@@ -13,12 +13,8 @@ const data = {
     alt: "All Part of the Game",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f039848f1f34ad5267f62_Screenshot%202026-01-19%20232438-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f039848f1f34ad5267f62_Screenshot%202026-01-19%20232438-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f039848f1f34ad5267f62_Screenshot%202026-01-19%20232438-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f039848f1f34ad5267f62_Screenshot%202026-01-19%20232438-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f039848f1f34ad5267f62_Screenshot%202026-01-19%20232438-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696f039848f1f34ad5267f62_Screenshot%202026-01-19%20232438.png 2544w"
   },
-  summary: {
-    overview: "An immersive two-player experience about connecting through play across physical and virtual spaces.",
-    process: "Built the experience in Unreal Engine with a VIVE Tracker and OBS Studio.",
-    challenges: "Designing exchanges that let two players collaborate across different kinds of space.",
-    learningOutcomes: "Iterated on the interactions while keeping the shared experience at the center of the design.",
-  },
+  overview:
+    "All Part of the Game asks how two people can play together when one is acting in a physical space and the other is in a virtual one. I built the experience in Unreal Engine with a VIVE Tracker and OBS Studio, then iterated on what each player could do so their actions gave the other person a reason to respond. That back-and-forth became the focus of the design.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/671aeef2a16bb824dd1601be_DSC01509.jpg",

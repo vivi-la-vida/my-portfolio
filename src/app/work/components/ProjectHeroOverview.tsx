@@ -3,12 +3,7 @@ import type { ProjectCaseStudy } from "../data/types";
 import styles from "./case-study.module.css";
 
 export function ProjectHeroOverview({ project }: { project: ProjectCaseStudy }) {
-  const { title, subtitle, tools, role, timeline, tags, heroImage, summary } = project;
-  const notes = [
-    ["Process", summary.process],
-    ["Challenges", summary.challenges],
-    ["Learning Outcomes", summary.learningOutcomes],
-  ] as const;
+  const { title, subtitle, tools, role, timeline, tags, heroImage, overview } = project;
   const metadata = [["Tools", tools], ["Role", role], ["Timeline", timeline]] as const;
 
   return (
@@ -32,13 +27,7 @@ export function ProjectHeroOverview({ project }: { project: ProjectCaseStudy }) 
       </div>
       <section id="overview" className={styles.overview}>
         <h2>Overview</h2>
-        <p>{summary.overview}</p>
-        {notes.map(([label, value]) => (
-          <div key={label}>
-            <h3>{label}</h3>
-            <p>{value}</p>
-          </div>
-        ))}
+        <p>{overview}</p>
       </section>
       <figure className={styles.heroImage}>
         <PortfolioImage

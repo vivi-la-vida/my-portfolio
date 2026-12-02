@@ -13,12 +13,8 @@ const data = {
     alt: "Have You Ever Had a Dream Like This?",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/67197261e84657e3d509a578_meme4-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/67197261e84657e3d509a578_meme4-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/67197261e84657e3d509a578_meme4-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/67197261e84657e3d509a578_meme4-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/67197261e84657e3d509a578_meme4-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/67197261e84657e3d509a578_meme4.png 2215w"
   },
-  summary: {
-    overview: "A real-time performance inside a chaotic environment filled with memes.",
-    process: "Used Unreal Engine Blueprints, scanned assets, custom materials, and 3D models.",
-    challenges: "Making the environment feel deliberately chaotic while keeping the performance lighthearted.",
-    learningOutcomes: "Combined scanned and modeled assets with real-time interaction in Unreal.",
-  },
+  overview:
+    "I built this live performance in Unreal Engine, combining scanned objects, 3D models, and custom materials into a deliberately chaotic space full of memes. The challenge was keeping that chaos playful. Using Blueprints to trigger changes live taught me how to make the environment part of the performance.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9db3be7b43f5c1f048e2_meme1.png",

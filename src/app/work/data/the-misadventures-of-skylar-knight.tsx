@@ -12,12 +12,8 @@ const data = {
     alt: "The Misadventures of Skylar Knight",
     srcSet: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697b87ff3bfb0c6c5b0ca008_StartMenu-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697b87ff3bfb0c6c5b0ca008_StartMenu-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697b87ff3bfb0c6c5b0ca008_StartMenu-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697b87ff3bfb0c6c5b0ca008_StartMenu-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697b87ff3bfb0c6c5b0ca008_StartMenu-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697b87ff3bfb0c6c5b0ca008_StartMenu.png 2484w"
   },
-  summary: {
-    overview: "A 2D/3D platformer about exploring an island and finding enchanted books.",
-    process: "Designed the 3D environment and level, contributed to UI, and gathered music and sound effects.",
-    challenges: "Balancing platforming difficulty and fun in a week-long game jam.",
-    learningOutcomes: "Iterated on platforming challenges through level design and playtesting.",
-  },
+  overview:
+    "Players explore an island and discover enchanted books in this 2D/3D platformer. During a week-long game jam, I designed the 3D environment and level, contributed to the interface, and gathered music and sound effects. Playtesting helped me refine the platforming so it was challenging and still fun to explore.",
   carouselImages: [
     {
       src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/697e78b96da221f0302445ff_Screenshot%202026-01-26%20180908.png",
