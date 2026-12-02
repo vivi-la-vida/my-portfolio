@@ -1,4 +1,3 @@
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectCaseStudy } from "./types";
 
 const data = {
@@ -46,63 +45,43 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    {
-                      "A 3D model of WALL-E to practice the basics of 3D modeling, such as extrusion, fillet, revolve, etc. "
-                    }
-                  </p>
-                  <p>
-                    {"For full documentation, click "}
-                    <a href="https://wp.nyu.edu/viviannamo/2023/03/17/week-6-midterm-project/">
-                      {"here"}
-                    </a>
-                    {"."}
-                  </p>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        loading="lazy"
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa12c04fa50bb9c4912a9_672aa0b8aba53296b112736c_front.gif"
-                      />
-                    </div>
-                    <figcaption>{"Process of creating the body"}</figcaption>
-                  </figure>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa12b04fa50bb9c491283_672aa10ddeb39dd8cec5f5b8_back.gif"
-                        loading="lazy"
-                      />
-                    </div>
-                    <figcaption>{"Process of creating the back"}</figcaption>
-                  </figure>
-                  <p>{"‍"}</p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-dyn-bind-empty w-richtext" />
-              </div>
-            </section>
-        ),
-      }],
-    },
-    {
-      id: "project-media-2",
-      title: "Project media",
-      blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div className="w-dyn-bind-empty w-video w-embed" />
-            </div>
-        ),
+        kind: "bento",
+        tiles: [
+          {
+            title: "Modeling WALL-E",
+            span: "wide",
+            content: (
+              <>
+                <p>
+                  {
+                    "A 3D model of WALL-E to practice the basics of 3D modeling, such as extrusion, fillet, revolve, etc. "
+                  }
+                </p>
+                <p>
+                  {"For full documentation, click "}
+                  <a href="https://wp.nyu.edu/viviannamo/2023/03/17/week-6-midterm-project/">
+                    {"here"}
+                  </a>
+                  {"."}
+                </p>
+              </>
+            ),
+          },
+          {
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa12c04fa50bb9c4912a9_672aa0b8aba53296b112736c_front.gif",
+              alt: "Animated view of the front of the WALL-E model",
+              caption: "Process of creating the body",
+            }],
+          },
+          {
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672aa12b04fa50bb9c491283_672aa10ddeb39dd8cec5f5b8_back.gif",
+              alt: "Animated view of the back of the WALL-E model",
+              caption: "Process of creating the back",
+            }],
+          },
+        ],
       }],
     },
   ],

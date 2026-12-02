@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Suspense, useEffect, useRef, useState } from "react";
-import { PortfolioImage } from "./PortfolioImage";
+import { PortfolioBrand } from "./PortfolioBrand";
 import { portfolioLinks } from "./links";
 
 const primaryLinks = portfolioLinks.slice(1);
@@ -13,6 +13,8 @@ type ScribbleTarget = { start: number; length: number };
 
 function Navigation({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const header = useRef<HTMLElement>(null);
   const activeIndex = primaryLinks.findIndex(
     ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
   );
@@ -30,6 +32,32 @@ function Navigation({ pathname }: { pathname: string }) {
   });
   const targetIndex = hoveredLink ?? focusedLink ?? (activeIndex >= 0 ? activeIndex : null);
   const targetIndexRef = useRef(targetIndex);
+
+  useEffect(() => {
+    const bar = header.current;
+    if (!bar) return;
+    const hero = pathname === "/" ? document.getElementById("home-hero") : null;
+    const root = document.documentElement;
+    const updateReveal = () => {
+      if (hero) setPastHero(hero.getBoundingClientRect().bottom <= bar.offsetHeight + 17);
+    };
+    const measure = () => {
+      root.style.setProperty("--portfolio-header-height", `${bar.offsetHeight}px`);
+      updateReveal();
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    if (hero) {
+      observer.observe(hero);
+      window.addEventListener("scroll", updateReveal, { passive: true });
+    }
+    measure();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updateReveal);
+      root.style.removeProperty("--portfolio-header-height");
+    };
+  }, [pathname]);
 
   useEffect(() => {
     targetIndexRef.current = targetIndex;
@@ -178,7 +206,11 @@ function Navigation({ pathname }: { pathname: string }) {
   }, []);
 
   return (
-    <div className="cf-navigation-4-container">
+    <header
+      ref={header}
+      className="cf-navigation-4-container portfolio-site-header"
+      data-hero-hidden={pathname === "/" && !pastHero}
+    >
       <div
         className="cf-navigation-2-bar w-nav"
         data-collapse="small"
@@ -190,20 +222,10 @@ function Navigation({ pathname }: { pathname: string }) {
         }}
       >
         <div className="rl_navbar1_container">
-          <Link
-            href="/"
+          <PortfolioBrand
             className="rl_navbar1_logo-link portfolio-brand w-nav-brand"
-            aria-current={pathname === "/" ? "page" : undefined}
-          >
-            <PortfolioImage
-              className="portfolio-brand-icon"
-              src="/portfolio-icon.png"
-              width={86}
-              height={144}
-              alt=""
-            />
-            <span>Vivianna Mo</span>
-          </Link>
+            current={pathname === "/"}
+          />
           <button
             ref={toggle}
             className={`w-nav-button portfolio-menu-toggle${open ? " w--open" : ""}`}
@@ -266,7 +288,7 @@ function Navigation({ pathname }: { pathname: string }) {
           </nav>
         </div>
       </div>
-    </div>
+    </header>
   );
 }
 

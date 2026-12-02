@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, type KeyboardEvent } from "react";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectCard } from "@/components/ProjectCard";
 import type { Project } from "./projects";
 
 // The weighted tracks follow the attached Originkit Dynamic Grid Gallery.

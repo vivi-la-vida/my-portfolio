@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 
+import { RecentWorks } from "../components/RecentWorks";
 import { ProjectGrid } from "./components/ProjectGrid";
-import { projects } from "./components/projects";
+import { workProjects } from "./components/projects";
 
 export const metadata: Metadata = {
   title: "Vivianna Mo | Works",
@@ -32,22 +33,14 @@ export default function WorksPage() {
               </div>
             </div>
             <div className="uui-blog02_component">
-              <section
-                aria-labelledby="recent-works-title"
-                className="works-gallery"
-              >
-                <h2 id="recent-works-title">Recent Works</h2>
-                <ProjectGrid
-                  projects={projects.filter(({ category }) => category === "recent")}
-                />
-              </section>
+              <RecentWorks />
               <section
                 aria-labelledby="archived-works-title"
                 className="works-gallery"
               >
                 <h2 id="archived-works-title">Archived Works</h2>
                 <ProjectGrid
-                  projects={projects.filter(({ category }) => category === "archive")}
+                  projects={workProjects.filter(({ category }) => category === "archive")}
                 />
               </section>
             </div>

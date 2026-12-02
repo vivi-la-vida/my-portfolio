@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { ProcessSection } from "../data/types";
 import styles from "./case-study.module.css";
 
 type SectionLink = Pick<ProcessSection, "id" | "title">;
 
-const rowHeight = 56;
+const rowHeight = 84;
 const tailLength = 18;
 const nodeX = (index: number) => index % 2 ? 8 : 25;
 const nodeY = (index: number) => rowHeight / 2 + index * rowHeight;
@@ -31,8 +31,8 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
   const [active, setActive] = useState(0);
 
   const lastIndex = sections.length - 1;
-  const path = sections.map((_, index) => index === 0 ? "M25 28" :
-    `C ${nodeX(index - 1)} ${nodeY(index) - 30}, ${nodeX(index)} ${nodeY(index) - 26}, ${nodeX(index)} ${nodeY(index)}`
+  const path = sections.map((_, index) => index === 0 ? `M${nodeX(0)} ${nodeY(0)}` :
+    `C ${nodeX(index - 1)} ${nodeY(index) - rowHeight / 2}, ${nodeX(index)} ${nodeY(index) - rowHeight / 2}, ${nodeX(index)} ${nodeY(index)}`
   ).join(" ") + ` V${nodeY(lastIndex) + tailLength}`;
 
   useEffect(() => {
@@ -63,15 +63,16 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
         const scrollTop = window.scrollY;
         const bounds = article.getBoundingClientRect();
         const maxScroll = (document.scrollingElement ?? document.documentElement).scrollHeight - viewport;
+        const headerOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         const marker = mobile.matches
-          ? outline.offsetHeight + 12
-          : Math.min(112, viewport * .2);
+          ? headerOffset + outline.offsetHeight + 12
+          : Math.max(headerOffset + 12, Math.min(112, viewport * .2));
         const end = Math.min(maxScroll, bounds.bottom + scrollTop - marker);
         const stops = targets.map((section, index) => {
           if (index === 0) return bounds.top + scrollTop - marker;
           if (!section) return end;
           const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-          return Math.min(end, section.getBoundingClientRect().top + scrollTop - Math.max(marker, margin));
+          return Math.min(end, section.getBoundingClientRect().top + scrollTop - Math.max(marker, headerOffset + margin));
         });
         stops.push(end);
 
@@ -150,9 +151,9 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
   }, [active]);
 
   return (
-    <aside ref={rail} className={styles.rail} aria-label="Project sections">
-      <nav aria-label="On this page">
-        <p className={styles.railTitle}>On this page</p>
+    <aside ref={rail} className={styles.rail} aria-label="Project sections" style={{ "--outline-row-height": `${rowHeight}px` } as CSSProperties}>
+      <nav aria-label="Project outline">
+        <a href="#" className={styles.railTitle}><span aria-hidden="true">↑ </span>Back to top</a>
         <div className={styles.railItems}>
           <svg viewBox={`0 0 38 ${sections.length * rowHeight}`} className={styles.track} aria-hidden="true">
             <path d={path} ref={track} className={styles.trackBase} />

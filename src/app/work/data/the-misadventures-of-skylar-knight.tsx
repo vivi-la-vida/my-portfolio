@@ -55,91 +55,74 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    <em>{"The Misadventures of Skylar Knight"}</em>
-                    {
-                      ' is a 3D/2D platformer game created for a week long game jam with the theme "Diving Deeper". This was a collaborative project with a total of 6 members.'
-                    }
-                  </p>
-                  <p>
-                    {
-                      "Enter the books to defeat the final wizard boss at the top by exploring the fantasy island! Jump on magical mushrooms and spooky skeletons, cross treacherous waterfalls, and scale mountains to reach each book. Dive deeper into the stories and eventually reach the wizard to leave the world. Download the game "
-                    }
-                    <a href="https://vsvwnl.itch.io/themisadventuresofskylarknight">
-                      <strong>{"here"}</strong>
-                    </a>
-                    {"!"}
-                  </p>
-                  <p>
-                    {
-                      "As the sole 3D environment artist and level designer, I worked on creating a level that combines both challenges and fun. I also worked on the UI and gathered some audio for the game, including background music and SFX. "
-                    }
-                  </p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    <strong>{"Learning Outcomes"}</strong>
-                  </p>
-                  <p>
-                    {
-                      "- Familiarity with the workflow of white-boxing and understanding where to place certain platforming elements."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- The importance of source control and communicating with team members when certain levels or blueprints are checked out."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Iterating over multiple level design choices, playtesting, and balancing platforming challenges."
-                    }
-                  </p>
-                  <p>
-                    {
-                      'Every placement and design choice in a level is intentional, even with environment elements that are there to "look pretty".'
-                    }
-                  </p>
-                </div>
-              </div>
-            </section>
-        ),
+        kind: "bento",
+        tiles: [
+          {
+            title: "Designing the island",
+            content: (
+              <>
+                <p>
+                  <em>{"The Misadventures of Skylar Knight"}</em>
+                  {
+                    ' is a 3D/2D platformer game created for a week long game jam with the theme "Diving Deeper". This was a collaborative project with a total of 6 members.'
+                  }
+                </p>
+                <p>
+                  {
+                    "Enter the books to defeat the final wizard boss at the top by exploring the fantasy island! Jump on magical mushrooms and spooky skeletons, cross treacherous waterfalls, and scale mountains to reach each book. Dive deeper into the stories and eventually reach the wizard to leave the world. Download the game "
+                  }
+                  <a href="https://vsvwnl.itch.io/themisadventuresofskylarknight">
+                    <strong>{"here"}</strong>
+                  </a>
+                  {"!"}
+                </p>
+                <p>
+                  {
+                    "As the sole 3D environment artist and level designer, I worked on creating a level that combines both challenges and fun. I also worked on the UI and gathered some audio for the game, including background music and SFX. "
+                  }
+                </p>
+              </>
+            ),
+            images: [data.carouselImages[0]],
+          },
+          {
+            title: "Learning Outcomes",
+            content: (
+              <>
+                <p>
+                  {
+                    "- Familiarity with the workflow of white-boxing and understanding where to place certain platforming elements."
+                  }
+                </p>
+                <p>
+                  {
+                    "- The importance of source control and communicating with team members when certain levels or blueprints are checked out."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Iterating over multiple level design choices, playtesting, and balancing platforming challenges."
+                  }
+                </p>
+                <p>
+                  {
+                    'Every placement and design choice in a level is intentional, even with environment elements that are there to "look pretty".'
+                  }
+                </p>
+              </>
+            ),
+            images: [data.carouselImages[1]],
+          },
+        ],
       }],
     },
     {
       id: "project-media-2",
       title: "Project media",
       blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div
-                style={{ paddingTop: "56.20608899297424%" }}
-                className="w-video w-embed"
-              >
-                <iframe
-                  className="embedly-embed"
-                  src={
-                    "https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FZ_t7Hs3AwJU%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DZ_t7Hs3AwJU&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FZ_t7Hs3AwJU%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube"
-                  }
-                  width="854"
-                  height="480"
-                  title="YouTube embed"
-                  allow="autoplay; fullscreen; encrypted-media; picture-in-picture;"
-                  allowFullScreen
-                  loading="lazy"
-                  style={{ border: 0 }}
-                />
-              </div>
-            </div>
-        ),
+        kind: "video",
+        title: "The Misadventures of Skylar Knight project video",
+        src: "https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FZ_t7Hs3AwJU%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DZ_t7Hs3AwJU&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FZ_t7Hs3AwJU%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube",
       }],
     },
   ],

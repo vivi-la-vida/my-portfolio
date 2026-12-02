@@ -1,4 +1,3 @@
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectCaseStudy } from "./types";
 
 const data = {
@@ -46,89 +45,64 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    {"Enter the world of childhood media "}
-                    <em>{"Minions"}</em>
-                    {", "}
-                    <em>{"Barney"}</em>
-                    {", and "}
-                    <em>{"Teletubbies, "}</em>
-                    {
-                      "but the twist is that they're not how you remembered them to be. Instead of the happy childhood memories, these characters are out to get you and the goal is to revert them back to their original form. In this FPS game, you save your childhood by shooting the evil characters to turn them back to good and return to your world!"
-                    }
-                  </p>
-                  <p>
-                    {
-                      "This was my first project in game design and development. While it's no where near what we originally intended the game to be, it ended up being a very fun project to work on. I mainly worked on the environment and character model implementation, as well as the UI and some game mechanics such as the gun. I also converted the game to VR, specifically for Meta Quest 3."
-                    }
-                  </p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    <strong>{"Learning Outcomes"}</strong>
-                  </p>
-                  <p>
-                    {
-                      "- Having fun with teammates and working together to solve issues that we each had. For instance, when the programmer had an issue with the gun not working properly, I would take a look and try to solve it as well."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Pivoting ideas and implementing new ones as we go if something doesn't work out in the first place."
-                    }
-                  </p>
-                  <p>{"- Character model rigging and animation implementation"}</p>
-                  <p>{"‍"}</p>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696efd324b5ac09ac8091d69_Screenshot%202026-01-11%20154453(1).png"
-                        loading="lazy"
-                      />
-                    </div>
-                  </figure>
-                  <p>{"‍"}</p>
-                </div>
-              </div>
-            </section>
-        ),
+        kind: "bento",
+        tiles: [
+          {
+            title: "Reimagining childhood worlds",
+            content: (
+              <>
+                <p>
+                  {"Enter the world of childhood media "}
+                  <em>{"Minions"}</em>
+                  {", "}
+                  <em>{"Barney"}</em>
+                  {", and "}
+                  <em>{"Teletubbies, "}</em>
+                  {
+                    "but the twist is that they're not how you remembered them to be. Instead of the happy childhood memories, these characters are out to get you and the goal is to revert them back to their original form. In this FPS game, you save your childhood by shooting the evil characters to turn them back to good and return to your world!"
+                  }
+                </p>
+                <p>
+                  {
+                    "This was my first project in game design and development. While it's no where near what we originally intended the game to be, it ended up being a very fun project to work on. I mainly worked on the environment and character model implementation, as well as the UI and some game mechanics such as the gun. I also converted the game to VR, specifically for Meta Quest 3."
+                  }
+                </p>
+              </>
+            ),
+            images: [data.carouselImages[0]],
+          },
+          {
+            title: "Learning Outcomes",
+            content: (
+              <>
+                <p>
+                  {
+                    "- Having fun with teammates and working together to solve issues that we each had. For instance, when the programmer had an issue with the gun not working properly, I would take a look and try to solve it as well."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Pivoting ideas and implementing new ones as we go if something doesn't work out in the first place."
+                  }
+                </p>
+                <p>{"- Character model rigging and animation implementation"}</p>
+              </>
+            ),
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/696efd324b5ac09ac8091d69_Screenshot%202026-01-11%20154453(1).png",
+              alt: "Screenshot from Grow Up",
+            }],
+          },
+        ],
       }],
     },
     {
       id: "project-media-2",
       title: "Project media",
       blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div
-                style={{ paddingTop: "56.20608899297424%" }}
-                className="w-video w-embed"
-              >
-                <iframe
-                  className="embedly-embed"
-                  src={
-                    "https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FepY1lpPqK4w%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DepY1lpPqK4w&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FepY1lpPqK4w%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube"
-                  }
-                  width="854"
-                  height="480"
-                  title="YouTube embed"
-                  allow="autoplay; fullscreen; encrypted-media; picture-in-picture;"
-                  allowFullScreen
-                  loading="lazy"
-                  style={{ border: 0 }}
-                />
-              </div>
-            </div>
-        ),
+        kind: "video",
+        title: "Grow Up project video",
+        src: "https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FepY1lpPqK4w%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DepY1lpPqK4w&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FepY1lpPqK4w%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube",
       }],
     },
   ],

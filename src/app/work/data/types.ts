@@ -5,6 +5,16 @@ export type ProjectImage = {
   alt: string;
   srcSet?: string;
   caption?: string;
+  width?: number;
+  height?: number;
+};
+
+type BentoTile = {
+  title?: string;
+  paragraphs?: string[];
+  content?: ReactNode;
+  images?: ProjectImage[];
+  span?: "wide" | "tall";
 };
 
 export type ContentBlock =
@@ -14,6 +24,7 @@ export type ContentBlock =
   | { kind: "split"; image: ProjectImage; paragraphs: string[]; imageFirst?: boolean }
   | { kind: "callout"; text: string; tint?: "ocean" | "sunshine" }
   | { kind: "grid"; images: ProjectImage[]; columns?: 2 | 3 }
+  | { kind: "bento"; tiles: BentoTile[] }
   | { kind: "existing"; content: ReactNode };
 
 export type ProcessSection = { id: string; title: string; blocks: ContentBlock[] };
@@ -28,6 +39,7 @@ export type ProjectCaseStudy = {
   tags?: string[];
   heroImage: ProjectImage;
   overview: string;
+  liveSite?: { href: string; label: string };
   carouselImages: ProjectImage[];
   sections: ProcessSection[];
 };

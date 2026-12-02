@@ -1,4 +1,6 @@
 :root {
+  --portfolio-header-height: 6rem;
+  scroll-padding-top: var(--portfolio-header-height);
   --color-bg-paper: #faf7f2;
   --color-surface-card: #fffdf9;
   --color-ink-primary: #2c2a24;
@@ -11,70 +13,75 @@
   --color-sunshine-main: #f4d078;
   --color-sunshine-deep: #b87d28;
 
-  --font-display: var(--font-handwriting), cursive;
-  --font-heading: var(--font-display);
-  --font-body: var(--font-nunito-sans), sans-serif;
-  --type-title: clamp(2.5rem, 2rem + 2vw, 3rem);
-  --type-section: clamp(2.25rem, 2rem + 1vw, 2.5rem);
-  --type-card: 2rem;
-  --type-body: 1.125rem;
-  --type-small: 1rem;
+  --font-body: var(--font-nunito-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-body);
+  --font-heading: var(--font-body);
+  --font-accent: var(--font-handwriting), cursive;
+  --type-title: 3.25rem;
+  --type-section: 2.125rem;
+  --type-card: 1.375rem;
+  --type-body-large: 1.125rem;
+  --type-body: 1rem;
+  --type-small: .875rem;
+  --type-accent: 1.125rem;
+}
+
+@media (max-width: 767px) {
+  :root {
+    --type-title: 2.25rem;
+    --type-section: 1.625rem;
+    --type-card: 1.2rem;
+  }
 }
 
 body {
   background-color: var(--color-bg-paper);
   color: var(--color-ink-primary);
-  font-family: var(--font-body);
-  font-size: var(--type-body);
-  line-height: 1.6;
+  font: 400 var(--type-body)/1.6 var(--font-body);
 }
 
 #main-content :is(h1, .efi-h2-2) {
-  font-family: var(--font-display);
-  font-size: var(--type-title);
-  line-height: 1.45;
-  letter-spacing: .02em;
-  font-weight: 400;
-  color: var(--color-ink-primary);
-  overflow-wrap: anywhere;
-}
-
-#main-content :is(h2, h3, h4, h5, h6, .uui-heading-subheading, button, .w-button):not(.efi-h2-2),
-.rl_navbar1_menu .rl_navbar1_link,
-.footer-block-three .footer-link-three {
-  font-family: var(--font-heading);
-  font-weight: 400;
-  font-size: var(--type-body);
-  line-height: 1.45;
-}
-
-#main-content :is(h2:not(.efi-h2-2), h3) {
-  font-size: var(--type-card);
-  line-height: 1.45;
-  letter-spacing: .01em;
-  color: var(--color-ink-primary);
-  overflow-wrap: anywhere;
+  font: 800 var(--type-title)/1.15 var(--font-display);
+  letter-spacing: -.01em;
 }
 
 #main-content h2:not(.efi-h2-2) {
-  font-size: var(--type-section);
+  font: 700 var(--type-section)/1.25 var(--font-heading);
+  letter-spacing: -.005em;
 }
 
-#main-content .uui-heading-subheading {
-  font-size: var(--type-small);
-  color: var(--color-ink-muted);
+#main-content :is(h3, h4, h5, h6) {
+  font: 700 var(--type-card)/1.35 var(--font-heading);
+  letter-spacing: 0;
+}
+
+#main-content :is(h1, h2, h3, h4, h5, h6, .efi-h2-2) {
+  color: var(--color-ink-primary);
+  overflow-wrap: anywhere;
+}
+
+#main-content :is(button, .w-button, .sketch-button, .uui-heading-subheading),
+.rl_navbar1_menu .rl_navbar1_link,
+.footer-block-three .footer-link-three,
+.rl_navbar1_container .portfolio-brand {
+  font: 400 var(--type-accent)/1.2 var(--font-accent);
+  letter-spacing: .03em;
 }
 
 #main-content :is(p, li, blockquote, .cf-bio-text, .uui-text-size-large) {
-  font-size: var(--type-body);
-  line-height: 1.6;
-  letter-spacing: normal;
+  font: 400 var(--type-body)/1.6 var(--font-body);
+  letter-spacing: 0;
+}
+
+#main-content .uui-text-size-large {
+  font-size: var(--type-body-large);
+  line-height: 1.65;
 }
 
 #main-content :is(figcaption, small),
 .footer-copyright {
-  font-size: var(--type-small);
-  line-height: 1.4;
+  font: 400 var(--type-small)/1.4 var(--font-body);
+  letter-spacing: .01em;
 }
 
 a,
@@ -106,6 +113,27 @@ a:hover,
   background-color: transparent;
 }
 
+.cf-navigation-4-container.portfolio-site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  width: 100%;
+  max-width: none;
+  min-height: clamp(5.25rem, 8vw, 6.25rem);
+  background: var(--color-bg-paper);
+}
+
+.portfolio-site-header[data-hero-hidden="true"]:not(:focus-within) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portfolio-site-header .cf-navigation-2-bar {
+  width: min(95%, 1340px);
+  margin-inline: auto;
+  padding-block: .4rem;
+}
+
 .rl_section_header62,
 .uui-section_blog02 {
   background-color: var(--color-bg-paper);
@@ -127,8 +155,8 @@ footer.footer {
   background-color: var(--color-leaves-tint);
   color: var(--color-ink-primary);
   border: 1.5px solid var(--color-ink-primary);
-  font-size: var(--type-small);
-  line-height: 1.4;
+  font: 600 var(--type-small)/1.4 var(--font-body);
+  letter-spacing: .01em;
   padding-block: .2rem;
 }
 
@@ -165,7 +193,8 @@ footer.footer {
   gap: .55rem;
   width: auto;
   color: var(--color-ink-primary);
-  font: 400 var(--type-small)/1.45 var(--font-heading);
+  font: 400 var(--type-accent)/1.2 var(--font-accent);
+  letter-spacing: .03em;
   text-decoration: none;
   white-space: nowrap;
 }

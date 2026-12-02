@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import styles from "../about.module.css";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ComponentProps } from "react";
+import { PortfolioImage } from "./portfolio/PortfolioImage";
+import styles from "./taped-portrait-notes.module.css";
 
 const notes = ["Designer", "Artist", "Game Dev", "Creative"];
 const directions: Record<string, [number, number]> = {
@@ -163,18 +164,36 @@ function StickyNote({ label, bringForward, onMove }: {
   );
 }
 
-export function InteractiveAboutSection({ children }: { children: ReactNode }) {
+const portraitImage: ComponentProps<typeof PortfolioImage> = {
+  src: "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG",
+  loading: "eager",
+  sizes: "(max-width: 760px) 52vw, (max-width: 1500px) 32vw, 480px",
+  alt: "Portrait of Vivianna Mo",
+  srcSet: "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-2000.jpg 2000w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG 2536w",
+};
+
+export function TapedPortraitNotes({ layout = "about" }: { layout?: "home" | "about" }) {
   const [moved, setMoved] = useState(false);
   const layer = useRef(2);
 
   return (
-    <section className={styles.workspace} aria-label="About workspace">
-      {children}
+    <section className={styles.workspace} data-layout={layout} aria-label={layout === "home" ? "Portrait and sticky notes" : "About workspace"}>
+      <figure className={styles.portrait}>
+        <div className={styles.frame}>
+          <PortfolioImage {...portraitImage} />
+        </div>
+        <figcaption className={styles.dragHint} data-moved={moved} aria-hidden="true">
+          Interactive! Drag me!
+        </figcaption>
+      </figure>
       <div className={styles.hints} data-moved={moved} aria-hidden="true">
-        <span>Try moving us!</span>
-        <span>Interactive! Drag me!</span>
-        <svg viewBox="0 0 960 470" preserveAspectRatio="none">
-          <path d="M83 115 Q122 94 147 146 M138 140 L148 147 150 134 M847 371 Q812 408 782 367 M783 377 L781 366 792 371" />
+        <div className={styles.moveHint}>Try moving us!</div>
+        <svg className={styles.moveArrow} viewBox="0 0 34 30">
+          <path className={styles.dottedCurve} d="M2 3c13-3 22 4 22 19" />
+          <path d="m18 21 6 6 7-7" />
+        </svg>
+        <svg className={styles.secondaryHint} viewBox="0 0 960 470" preserveAspectRatio="none">
+          <path d="M847 371 Q812 408 782 367 M783 377 L781 366 792 371" />
         </svg>
       </div>
       {notes.map((label) => (

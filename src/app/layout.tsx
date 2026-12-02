@@ -13,17 +13,18 @@ const handwriting = localFont({
   src: "../storybook/fonts/Handwriting-Regular.ttf",
   variable: "--font-handwriting",
   display: "swap",
-  declarations: [{ prop: "size-adjust", value: "200%" }],
+  declarations: [{ prop: "size-adjust", value: "145%" }],
 });
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
   variable: "--font-nunito-sans",
+  weight: "variable",
 });
 
 export const metadata: Metadata = {
   icons: {
-    icon: `${assets}/671c690e1dd15b87dab808a9_logosmall.jpg`,
+    icon: { url: "/portfolio-icon.png", type: "image/png" },
     apple: `${assets}/671c6915417e32ecf0214e3d_logomini.jpg`,
   },
 };

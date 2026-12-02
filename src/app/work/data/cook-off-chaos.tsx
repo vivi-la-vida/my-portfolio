@@ -1,4 +1,3 @@
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectCaseStudy } from "./types";
 
 const data = {
@@ -71,82 +70,66 @@ export default {
       id: "project-details-1",
       title: "Project details",
       blocks: [{
-        kind: "existing",
-        content: (
-            <section className="section-4">
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    {
-                      "In Cook-Off Chaos, players immerse themselves in the bustling atmosphere of a kitchen as they compete to be the first to serve three mouthwatering dishes. Players select a character card representing a chef with a unique specialty and players take turns to draw player cards, roll the dice to move around the board and attack or defend themselves from other players’ attacks. Throughout their turns and amidst the chaos, players have to collect ingredients, cook dishes and serve them to win the game!"
+        kind: "bento",
+        tiles: [
+          {
+            title: "Designing the board game",
+            content: (
+              <>
+                <p>
+                  {
+                    "In Cook-Off Chaos, players immerse themselves in the bustling atmosphere of a kitchen as they compete to be the first to serve three mouthwatering dishes. Players select a character card representing a chef with a unique specialty and players take turns to draw player cards, roll the dice to move around the board and attack or defend themselves from other players’ attacks. Throughout their turns and amidst the chaos, players have to collect ingredients, cook dishes and serve them to win the game!"
+                  }
+                  <br />
+                </p>
+                <p>
+                  {
+                    "Cook-Off Chaos is a three-person semester long project where we designed our own board game from scratch. It was an iterative process of user testing and incorporating new game elements or removing based on the user feedback. My role consisted of designing all the visual aspects, such as the board, cards, character pieces, etc."
+                  }
+                </p>
+                <p>
+                  {"For presentation and pitch of the game, click "}
+                  <a
+                    href={
+                      "https://www.canva.com/design/DAGDgKUQefg/RpaXYAVFWj6HFE1HCy2H4A/view?utm_content=DAGDgKUQefg&utm_campaign=designshare&utm_medium=link&utm_source=editor"
                     }
-                    <br />
-                  </p>
-                  <p>
-                    {
-                      "Cook-Off Chaos is a three-person semester long project where we designed our own board game from scratch. It was an iterative process of user testing and incorporating new game elements or removing based on the user feedback. My role consisted of designing all the visual aspects, such as the board, cards, character pieces, etc."
-                    }
-                  </p>
-                  <p>
-                    {"For presentation and pitch of the game, click "}
-                    <a
-                      href={
-                        "https://www.canva.com/design/DAGDgKUQefg/RpaXYAVFWj6HFE1HCy2H4A/view?utm_content=DAGDgKUQefg&utm_campaign=designshare&utm_medium=link&utm_source=editor"
-                      }
-                    >
-                      {"here"}
-                    </a>
-                    {"."}
-                  </p>
-                </div>
-              </div>
-              <div>
-                <div className="rich-text-block w-richtext">
-                  <p>
-                    <strong>{"Learning Outcomes"}</strong>
-                  </p>
-                  <p>
-                    {
-                      "- Playtesting goes a long way! It's important to gather feedback from players to create a fun experience."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Rules are crucial to a game, but creating a concise, understandable rulebook is a long process that also needs a lot of player feedback."
-                    }
-                  </p>
-                  <p>
-                    {
-                      "- Iterating through multiple designs-- from the box, to cards, to the board. Design is an ongoing process."
-                    }
-                  </p>
-                  <p>{"‍"}</p>
-                  <figure className="w-richtext-align-center w-richtext-figure-type-image">
-                    <div>
-                      <PortfolioImage
-                        alt=""
-                        src="https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9d52f173fcb0c511e3de_671aee4611542774d24fd30b_DSCF2171-1.jpeg"
-                        loading="lazy"
-                      />
-                    </div>
-                    <figcaption>{"User testing the final version"}</figcaption>
-                  </figure>
-                </div>
-              </div>
-            </section>
-        ),
-      }],
-    },
-    {
-      id: "project-media-2",
-      title: "Project media",
-      blocks: [{
-        kind: "existing",
-        content: (
-            <div>
-              <div className="w-dyn-bind-empty w-video w-embed" />
-            </div>
-        ),
+                  >
+                    {"here"}
+                  </a>
+                  {"."}
+                </p>
+              </>
+            ),
+            images: [data.carouselImages[0]],
+          },
+          {
+            title: "Learning Outcomes",
+            content: (
+              <>
+                <p>
+                  {
+                    "- Playtesting goes a long way! It's important to gather feedback from players to create a fun experience."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Rules are crucial to a game, but creating a concise, understandable rulebook is a long process that also needs a lot of player feedback."
+                  }
+                </p>
+                <p>
+                  {
+                    "- Iterating through multiple designs-- from the box, to cards, to the board. Design is an ongoing process."
+                  }
+                </p>
+              </>
+            ),
+            images: [{
+              src: "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/672a9d52f173fcb0c511e3de_671aee4611542774d24fd30b_DSCF2171-1.jpeg",
+              alt: "Playtesting the board game",
+              caption: "User testing the final version",
+            }],
+          },
+        ],
       }],
     },
   ],

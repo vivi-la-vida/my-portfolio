@@ -8,6 +8,15 @@ export type Project = {
   image: { src: string; sizes?: string; srcSet?: string };
 };
 
+const twoBdStudiosProject: Project = {
+  href: "/work/2bd-studios-website",
+  category: "recent",
+  title: "2BD Studios Website",
+  tags: ["Website", "Solo"],
+  description: "A website for 2BD Studios, the game studio behind To Be Seen.",
+  image: { src: "/images/projects/2bd-studios/hero.png" },
+};
+
 export const projects: Project[] = [
   {
     href: "/work/to-be-seen",
@@ -24,6 +33,7 @@ export const projects: Project[] = [
         "https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-500.png 500w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-800.png 800w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-1080.png 1080w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-1600.png 1600w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152-p-2000.png 2000w, https://cdn.prod.website-files.com/67097c8a73b17c9359b39d58/6af5eee168eeb7f1a19876c3_Screenshot_2026-09-14_230152.png 2067w",
     },
   },
+  twoBdStudiosProject,
   {
     href: "/work/the-misadventures-of-skylar-knight",
     category: "recent",
@@ -221,3 +231,5 @@ export const projects: Project[] = [
     },
   },
 ];
+
+export const workProjects = projects.filter(({ category }) => category === "recent" || category === "archive");

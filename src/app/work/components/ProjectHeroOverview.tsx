@@ -3,7 +3,7 @@ import type { ProjectCaseStudy } from "../data/types";
 import styles from "./case-study.module.css";
 
 export function ProjectHeroOverview({ project }: { project: ProjectCaseStudy }) {
-  const { title, subtitle, tools, role, timeline, tags, heroImage, overview } = project;
+  const { title, subtitle, tools, role, timeline, tags, heroImage, overview, liveSite } = project;
   const metadata = [["Tools", tools], ["Role", role], ["Timeline", timeline]] as const;
 
   return (
@@ -11,6 +11,7 @@ export function ProjectHeroOverview({ project }: { project: ProjectCaseStudy }) 
       <header className={styles.heading}>
         <h1>{title}</h1>
         <p>{subtitle}</p>
+        {liveSite && <a href={liveSite.href} className={styles.liveSite}>{liveSite.label}</a>}
       </header>
       <div className={styles.metadata}>
         <dl>
