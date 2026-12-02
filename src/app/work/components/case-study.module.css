@@ -51,12 +51,31 @@
   margin-top: .75rem;
 }
 
+.liveSite {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .5rem .9rem;
+  border: var(--case-border);
+  border-radius: var(--case-radius);
+  background: var(--color-ocean-main);
+  box-shadow: var(--case-shadow);
+  color: var(--color-surface-card);
+  font-family: var(--font-heading);
+  text-decoration: none;
+}
+
+.liveSite:hover {
+  background: var(--color-ocean-hover);
+  color: var(--color-surface-card);
+}
+
 .metadata,
 .overview,
 .heroImage,
 .media,
 .callout,
-.slides figure {
+.highlight,
+.highlightDialog {
   border: var(--case-border);
   border-radius: var(--case-radius);
   background: var(--color-surface-card);
@@ -206,7 +225,7 @@
 .rail li {
   display: flex;
   align-items: center;
-  height: 56px;
+  height: var(--outline-row-height);
 }
 
 .rail a {
@@ -220,6 +239,14 @@
   color: var(--color-ocean-hover);
   background: var(--color-ocean-tint);
   border-radius: .35rem;
+}
+
+@media (min-width: 851px) {
+  .rail li > a {
+    min-width: 0;
+    font-size: var(--type-small);
+    overflow-wrap: anywhere;
+  }
 }
 
 .rail ol a[aria-current="location"] {
@@ -259,41 +286,85 @@
   overflow-x: auto;
   overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline-start: .2rem;
   scrollbar-width: thin;
   list-style: none;
 }
 
 .slides li {
-  flex: 0 0 calc((100% - 1.7rem) / 3);
+  flex: 0 0 var(--slide-width, 44%);
   min-width: 0;
-  scroll-snap-align: start;
+  scroll-snap-align: center;
 }
 
-.slides[data-visible-slides="2"] li {
-  flex-basis: calc((100% - .85rem) / 2);
+.slides li:nth-child(3n + 2) {
+  --slide-width: 59%;
 }
 
-.slides[data-visible-slides="1"] li {
-  flex-basis: 85%;
+.slides li:nth-child(3n) {
+  --slide-width: 35%;
 }
 
-.slides figure {
-  margin: 0;
-  overflow: hidden;
-  box-shadow: 2px 2px 0 var(--color-ink-primary);
+.slides li:first-child:has(+ li:last-child) {
+  --slide-width: 56%;
 }
 
-.slides img {
+.slides li:only-child {
+  --slide-width: 100%;
+}
+
+.highlight {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 2px 2px 0 var(--color-ink-primary);
+  cursor: zoom-in;
+}
+
+.highlight img {
+  display: block;
+  width: 100%;
+  height: clamp(10rem, 25vw, 19rem);
+  object-fit: cover;
+}
+
+.highlightDialog {
+  width: fit-content;
+  max-width: min(94vw, 88rem);
+  max-height: 94dvh;
+  padding: clamp(.6rem, 2vw, 1.1rem);
+  color: var(--color-ink-primary);
+  box-shadow: var(--case-shadow);
+}
+
+.highlightDialog::backdrop {
+  background: rgb(44 42 36 / .78);
+}
+
+.highlightDialog figure {
+  margin: 0;
+}
+
+.highlightDialog img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 74dvh;
+  margin-inline: auto;
   object-fit: contain;
 }
 
-.slides figcaption {
-  padding: .45rem .65rem;
+.highlightDialog figcaption {
+  margin-top: .6rem;
+  text-align: center;
   color: var(--color-ink-muted);
+}
+
+.closeHighlight {
+  display: block;
+  margin: 0 0 .6rem auto;
+  padding: .2rem .65rem;
 }
 
 .carouselControls {
@@ -310,7 +381,7 @@
 }
 
 .arrow,
-.rotation {
+.closeHighlight {
   border: var(--case-border);
   border-radius: var(--case-radius);
   background: var(--color-surface-card);
@@ -319,7 +390,7 @@
 }
 
 .arrow:hover,
-.rotation:hover {
+.closeHighlight:hover {
   background: var(--color-ocean-main);
   color: var(--color-surface-card);
 }
@@ -340,11 +411,6 @@
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-
-.rotation {
-  margin-inline-start: .6rem;
-  padding: .25rem .65rem;
 }
 
 .dot {
@@ -486,7 +552,7 @@
 
   .rail ol {
     display: flex;
-    gap: .35rem;
+    gap: .65rem;
     padding: .3rem;
     overflow-x: auto;
     scrollbar-width: thin;
@@ -519,7 +585,8 @@
     grid-row: 3;
   }
 
-  .slides[data-visible-slides] li {
-    flex-basis: 85%;
-  }
+  .slides li { --slide-width: 74%; }
+  .slides li:nth-child(3n + 2) { --slide-width: 90%; }
+  .slides li:nth-child(3n) { --slide-width: 64%; }
+  .slides li:first-child:has(+ li:last-child) { --slide-width: 74%; }
 }

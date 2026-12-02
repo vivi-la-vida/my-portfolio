@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { ProjectGrid } from "./components/ProjectGrid";
-import { projects } from "./components/projects";
+import { workProjects } from "./components/projects";
 
 export const metadata: Metadata = {
   title: "Vivianna Mo | Works",
@@ -38,7 +38,7 @@ export default function WorksPage() {
               >
                 <h2 id="recent-works-title">Recent Works</h2>
                 <ProjectGrid
-                  projects={projects.filter(({ category }) => category === "recent")}
+                  projects={workProjects.filter(({ category }) => category === "recent")}
                 />
               </section>
               <section
@@ -47,7 +47,7 @@ export default function WorksPage() {
               >
                 <h2 id="archived-works-title">Archived Works</h2>
                 <ProjectGrid
-                  projects={projects.filter(({ category }) => category === "archive")}
+                  projects={workProjects.filter(({ category }) => category === "archive")}
                 />
               </section>
             </div>

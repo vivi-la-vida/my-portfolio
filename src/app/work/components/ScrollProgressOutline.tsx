@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import type { ProcessSection } from "../data/types";
 import styles from "./case-study.module.css";
 
 type SectionLink = Pick<ProcessSection, "id" | "title">;
 
-const rowHeight = 56;
+const rowHeight = 84;
 const tailLength = 18;
 const nodeX = (index: number) => index % 2 ? 8 : 25;
 const nodeY = (index: number) => rowHeight / 2 + index * rowHeight;
@@ -31,8 +31,8 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
   const [active, setActive] = useState(0);
 
   const lastIndex = sections.length - 1;
-  const path = sections.map((_, index) => index === 0 ? "M25 28" :
-    `C ${nodeX(index - 1)} ${nodeY(index) - 30}, ${nodeX(index)} ${nodeY(index) - 26}, ${nodeX(index)} ${nodeY(index)}`
+  const path = sections.map((_, index) => index === 0 ? `M${nodeX(0)} ${nodeY(0)}` :
+    `C ${nodeX(index - 1)} ${nodeY(index) - rowHeight / 2}, ${nodeX(index)} ${nodeY(index) - rowHeight / 2}, ${nodeX(index)} ${nodeY(index)}`
   ).join(" ") + ` V${nodeY(lastIndex) + tailLength}`;
 
   useEffect(() => {
@@ -150,7 +150,7 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
   }, [active]);
 
   return (
-    <aside ref={rail} className={styles.rail} aria-label="Project sections">
+    <aside ref={rail} className={styles.rail} aria-label="Project sections" style={{ "--outline-row-height": `${rowHeight}px` } as CSSProperties}>
       <nav aria-label="On this page">
         <p className={styles.railTitle}>On this page</p>
         <div className={styles.railItems}>

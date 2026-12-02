@@ -28,6 +28,7 @@ export type ProjectCaseStudy = {
   tags?: string[];
   heroImage: ProjectImage;
   overview: string;
+  liveSite?: { href: string; label: string };
   carouselImages: ProjectImage[];
   sections: ProcessSection[];
 };

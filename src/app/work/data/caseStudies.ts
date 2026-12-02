@@ -1,3 +1,4 @@
+import twoBdStudiosWebsite from "./2bd-studios-website";
 import allPartOfTheGame from "./all-part-of-the-game";
 import awokenByAMeme from "./awoken-by-a-meme";
 import cookOffChaos from "./cook-off-chaos";
@@ -16,6 +17,7 @@ import { projects } from "../components/projects";
 import type { ProjectCaseStudy } from "./types";
 
 const caseStudies: ProjectCaseStudy[] = [
+  twoBdStudiosWebsite,
   allPartOfTheGame,
   awokenByAMeme,
   cookOffChaos,
