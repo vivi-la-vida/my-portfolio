@@ -13,6 +13,8 @@ type ScribbleTarget = { start: number; length: number };
 
 function Navigation({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const isHome = pathname === "/";
   const activeIndex = primaryLinks.findIndex(
     ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
   );
@@ -30,6 +32,21 @@ function Navigation({ pathname }: { pathname: string }) {
   });
   const targetIndex = hoveredLink ?? focusedLink ?? (activeIndex >= 0 ? activeIndex : null);
   const targetIndexRef = useRef(targetIndex);
+
+  useEffect(() => {
+    if (!isHome) return;
+    const hero = document.getElementById("home-hero");
+    if (!hero) return;
+    const update = () => setRevealed(hero.getBoundingClientRect().top <= -hero.offsetHeight * .75);
+    const observer = new ResizeObserver(update);
+    observer.observe(hero);
+    window.addEventListener("scroll", update, { passive: true });
+    update();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", update);
+    };
+  }, [isHome]);
 
   useEffect(() => {
     targetIndexRef.current = targetIndex;
@@ -178,7 +195,11 @@ function Navigation({ pathname }: { pathname: string }) {
   }, []);
 
   return (
-    <div className="cf-navigation-4-container">
+    <div
+      className="cf-navigation-4-container"
+      data-home-nav={isHome ? "" : undefined}
+      data-revealed={isHome ? revealed : undefined}
+    >
       <div
         className="cf-navigation-2-bar w-nav"
         data-collapse="small"

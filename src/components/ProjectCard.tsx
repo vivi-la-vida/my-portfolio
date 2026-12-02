@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
-import type { Project } from "./projects";
+import type { Project } from "@/app/work/components/projects";
 
 export function ProjectCard({ project }: { project: Project }) {
   const { href, title, tags, description, image, imagePosition } = project;

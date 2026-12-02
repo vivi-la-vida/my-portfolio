@@ -13,12 +13,13 @@ const handwriting = localFont({
   src: "../storybook/fonts/Handwriting-Regular.ttf",
   variable: "--font-handwriting",
   display: "swap",
-  declarations: [{ prop: "size-adjust", value: "200%" }],
+  declarations: [{ prop: "size-adjust", value: "145%" }],
 });
 
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
   variable: "--font-nunito-sans",
+  weight: "variable",
 });
 
 export const metadata: Metadata = {

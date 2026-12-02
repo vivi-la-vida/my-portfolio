@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
-import { InteractiveAboutSection } from "./components/InteractiveAboutSection";
+import { TapedPortraitNotes } from "@/components/TapedPortraitNotes";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -19,19 +19,7 @@ export default function AboutPage() {
       <h1 className={styles.slogan}>
         I want to create fun things in an <span>impactful way</span>
       </h1>
-      <InteractiveAboutSection>
-        <figure className={styles.portrait}>
-          <div className={styles.frame}>
-            <PortfolioImage
-              src="https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG"
-              loading="eager"
-              sizes="(max-width: 760px) 52vw, (max-width: 1500px) 32vw, 480px"
-              alt="Portrait of Vivianna Mo"
-              srcSet="https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-2000.jpg 2000w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG 2536w"
-            />
-          </div>
-        </figure>
-      </InteractiveAboutSection>
+      <TapedPortraitNotes />
       <article className={styles.letter} aria-labelledby="about-bio">
         <div className={styles.stamp} aria-hidden="true">♡</div>
         <h2 id="about-bio">About Me</h2>
