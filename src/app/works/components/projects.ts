@@ -1,6 +1,17 @@
-export const projects = [
+export type Project = {
+  href: string;
+  category: "recent" | "archive" | "playground";
+  title: string;
+  tags: string[];
+  description: string;
+  imagePosition?: string;
+  image: { src: string; sizes?: string; srcSet?: string };
+};
+
+export const projects: Project[] = [
   {
-    href: "/work/to-be-seen",
+    href: "/projects/to-be-seen",
+    category: "recent",
     title: "To Be Seen",
     tags: ["3D Game", "Group (9)"],
     description:
@@ -14,8 +25,10 @@ export const projects = [
     },
   },
   {
-    href: "/work/the-misadventures-of-skylar-knight",
+    href: "/projects/the-misadventures-of-skylar-knight",
+    category: "recent",
     title: "The Misadventures of Skylar Knight",
+    imagePosition: "left center",
     tags: ["2D/3D Game", "Group (6)"],
     description:
       "A 2D/3D platformer game where you explore an island with enchanted books scattered around.",
@@ -28,7 +41,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/wistar-wager",
+    href: "/projects/wistar-wager",
+    category: "archive",
     title: "Wistar Wager",
     tags: ["3D Game", "Group (6)"],
     description:
@@ -42,8 +56,10 @@ export const projects = [
     },
   },
   {
-    href: "/work/overpriced",
+    href: "/projects/overpriced",
+    category: "recent",
     title: "Overpriced",
+    imagePosition: "right center",
     tags: ["2.5D Game", "Group (4)"],
     description:
       'A 3-day "Pay-To-Win" game jam project where players have to collect "Face Card" currency to progress through the game.',
@@ -56,7 +72,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/all-part-of-the-game",
+    href: "/projects/all-part-of-the-game",
+    category: "recent",
     title: "All Part of the Game",
     tags: ["Digi-Physical Game", "Solo"],
     description:
@@ -70,7 +87,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/grow-up",
+    href: "/projects/grow-up",
+    category: "archive",
     title: "Grow Up",
     tags: ["3D Game", "Group (3)"],
     description:
@@ -84,7 +102,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/cook-off-chaos",
+    href: "/projects/cook-off-chaos",
+    category: "recent",
     title: "Cook-Off Chaos",
     tags: ["Board Game", "Group (3)"],
     description:
@@ -98,7 +117,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/looking-for-life-beyond-earth-2",
+    href: "/projects/looking-for-life-beyond-earth-2",
+    category: "archive",
     title: "B(I)OOM",
     tags: ["Web-Based ", "Solo"],
     description:
@@ -112,7 +132,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/memory-lane-machine",
+    href: "/projects/memory-lane-machine",
+    category: "playground",
     title: "Memory Lane Machine",
     tags: ["3D Modeling", "Solo"],
     description:
@@ -126,7 +147,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/awoken-by-a-meme",
+    href: "/projects/awoken-by-a-meme",
+    category: "archive",
     title: "Have You Ever Had a Dream Like This?",
     tags: ["3D Realtime Video", "Solo"],
     description:
@@ -140,7 +162,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/wall-e",
+    href: "/projects/wall-e",
+    category: "playground",
     title: "WALL-E",
     tags: ["3D Modeling", "Solo"],
     description: "3D model of WALL-E created in Fusion360.",
@@ -153,7 +176,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/dive-back-in-time-mv",
+    href: "/projects/dive-back-in-time-mv",
+    category: "archive",
     title: "Dive Back in Time MV",
     tags: ["3D Video", "Solo"],
     description:
@@ -167,7 +191,8 @@ export const projects = [
     },
   },
   {
-    href: "/work/i-do-aftermath",
+    href: "/projects/i-do-aftermath",
+    category: "playground",
     title: "I Do(?) Aftermath",
     tags: ["3D Art", "Solo"],
     description: "What happened after the wedding?",
@@ -180,8 +205,10 @@ export const projects = [
     },
   },
   {
-    href: "/work/feed-no-face-2-0",
+    href: "/projects/feed-no-face-2-0",
+    category: "archive",
     title: "Feed No Face 2.0",
+    imagePosition: "center 10%",
     tags: ["Digi-Physical Game", "Solo"],
     description:
       "A catch-and-eat game using physical interactions which are reflected in the digital game. ",

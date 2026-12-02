@@ -1,37 +1,88 @@
-import Link from "next/link";
-import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
-import { projects } from "./projects";
+"use client";
 
-export function ProjectGrid() {
+import { useState, type CSSProperties, type KeyboardEvent } from "react";
+import { ProjectCard } from "./ProjectCard";
+import type { Project } from "./projects";
+
+// The weighted tracks follow the attached Originkit Dynamic Grid Gallery.
+function tracks(count: number, active: number | null) {
+  return Array.from({ length: count }, (_, index) => {
+    const weight = active === null ? 1 : index === active ? 1.95 : 0.9;
+    return `minmax(0, ${weight}fr)`;
+  }).join(" ");
+}
+
+function moveFocus(event: KeyboardEvent<HTMLDivElement>) {
+  const grid = event.currentTarget;
+  const links = [...grid.querySelectorAll<HTMLAnchorElement>("a")];
+  const current = links.findIndex((link) => link === event.target);
+  if (current < 0) return;
+
+  const columns = getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+  const column = current % columns;
+  const step = {
+    ArrowLeft: column > 0 ? -1 : 0,
+    ArrowRight: column < columns - 1 ? 1 : 0,
+    ArrowUp: -columns,
+    ArrowDown: columns,
+  }[event.key];
+  if (step === undefined) return;
+
+  event.preventDefault();
+  if (step) links[current + step]?.focus();
+}
+
+export function ProjectGrid({ projects }: { projects: Project[] }) {
+  const [hovered, setHovered] = useState<number | null>(null);
+  const [focused, setFocused] = useState<number | null>(null);
+  const active = hovered ?? focused;
+
+  const desktopRows = Math.ceil(projects.length / 3);
+  const tabletRows = Math.ceil(projects.length / 2);
+  const style = {
+    "--works-grid-columns": tracks(3, active === null ? null : active % 3),
+    "--works-grid-rows": tracks(
+      desktopRows,
+      active === null ? null : Math.floor(active / 3),
+    ),
+    "--works-grid-desktop-row-count": desktopRows,
+    "--works-grid-tablet-columns": tracks(2, active === null ? null : active % 2),
+    "--works-grid-tablet-rows": tracks(
+      tabletRows,
+      active === null ? null : Math.floor(active / 2),
+    ),
+    "--works-grid-tablet-row-count": tabletRows,
+  } as CSSProperties;
+
   return (
-    <div role="list" className="w-dyn-items w-row">
-      {projects.map(({ href, title, tags, description, image }) => (
+    <div
+      className="dynamic-works-grid"
+      role="list"
+      style={style}
+      onPointerLeave={() => setHovered(null)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(null);
+      }}
+      onKeyDown={moveFocus}
+    >
+      {projects.map((project, index) => (
         <div
-          key={href}
+          key={project.href}
           role="listitem"
-          className="collection-item-3 w-dyn-item w-col w-col-4"
+          data-expanded={active === index}
+          onPointerMove={(event) => {
+            if (event.pointerType !== "touch" && hovered !== index) {
+              setHovered(index);
+            }
+          }}
+          onFocus={(event) => {
+            if (event.target.matches(":focus-visible")) {
+              setHovered(null);
+              setFocused(index);
+            }
+          }}
         >
-          <Link href={href} className="sysf-card sysf-card-box w-inline-block">
-            <div className="sysf-card-text-wrapper sysf-s-p-24">
-              <div className="sysf-card-title">
-                {tags.map((tag) => (
-                  <div key={tag} className="sysf-tagline">
-                    {tag}
-                  </div>
-                ))}
-                <h3 className="sysf-heading sysf-xs">{title}</h3>
-                <p className="sysf-body-text sysf-m sysf-s-m-b-0">
-                  {description}
-                </p>
-              </div>
-            </div>
-            <PortfolioImage
-              {...image}
-              className="image-10"
-              loading="lazy"
-              alt=""
-            />
-          </Link>
+          <ProjectCard project={project} />
         </div>
       ))}
     </div>
