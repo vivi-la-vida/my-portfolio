@@ -52,7 +52,7 @@ h1 {
 }
 
 mark {
-  color: #000;
+  color: var(--color-ink-primary);
   background: #ff0;
 }
 
@@ -220,11 +220,11 @@ html {
 }
 
 body {
-  color: #333;
-  background-color: #fff;
+  color: var(--color-ink-primary);
+  background-color: var(--color-surface-card);
   min-height: 100%;
   margin: 0;
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 20px;
 }
@@ -590,9 +590,9 @@ label {
 }
 
 .w-input, .w-select {
-  color: #333;
+  color: var(--color-ink-primary);
   vertical-align: middle;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border: 1px solid #ccc;
   width: 100%;
   height: 38px;
@@ -676,7 +676,7 @@ textarea.w-input, textarea.w-select {
 }
 
 .w-file-upload-default, .w-file-upload-uploading, .w-file-upload-success {
-  color: #333;
+  color: var(--color-ink-primary);
   display: inline-block;
 }
 
@@ -1344,7 +1344,7 @@ textarea.w-input, textarea.w-select {
 }
 
 .w-slider-dot.w-active {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
 }
 
 .w-slider-dot:focus {
@@ -1887,7 +1887,7 @@ textarea.w-input, textarea.w-select {
 
 .w-nav-brand {
   float: left;
-  color: #333;
+  color: var(--color-ink-primary);
   text-decoration: none;
   position: relative;
 }
@@ -1983,7 +1983,7 @@ textarea.w-input, textarea.w-select {
 
 .w-nav-button.w--open {
   color: #fff;
-  background-color: #c8c8c8;
+  background-color: var(--color-ocean-tint);
 }
 
 .w-nav[data-collapse="all"] .w-nav-menu {
@@ -2063,7 +2063,7 @@ textarea.w-input, textarea.w-select {
 }
 
 .w-tab-link.w--current {
-  background-color: #c8c8c8;
+  background-color: var(--color-ocean-tint);
 }
 
 .w-tab-link:focus {
@@ -2119,33 +2119,33 @@ textarea.w-input, textarea.w-select {
 }
 
 :root {
-  --untitled-ui--primary700: #6941c6;
-  --untitled-ui--primary800: #53389e;
-  --untitled-ui--gray600: #475467;
-  --untitled-ui--gray900: #101828;
+  --untitled-ui--primary700: var(--color-ocean-main);
+  --untitled-ui--primary800: var(--color-ocean-hover);
+  --untitled-ui--gray600: var(--color-ink-muted);
+  --untitled-ui--gray900: var(--color-ink-primary);
   --untitled-ui--white: white;
-  --untitled-ui--primary50: #f9f5ff;
-  --untitled-ui--gray500: #667085;
-  --untitled-ui--gray200: #eaecf0;
-  --untitled-ui--primary600: #7f56d9;
-  --systemflow-lite--neutral--80: #636b75;
-  --systemflow-lite--neutral--100: #0e0f11;
-  --systemflow-lite--primary--10: #f2f6ff;
-  --systemflow-lite--primary--60: #2f54eb;
-  --systemflow-lite--neutral--10-2: white;
-  --relume-library-lite--rl-black: black;
-  --relume-library-lite--rl-white: white;
-  --conversion-flow-library--medium-purple: #b16cea;
-  --conversion-flow-library--light-coral: #ff5e69;
-  --conversion-flow-library--coral: #ff8a56;
-  --conversion-flow-library--sandy-brown: #ffa84b;
+  --untitled-ui--primary50: var(--color-ocean-tint);
+  --untitled-ui--gray500: var(--color-ink-muted);
+  --untitled-ui--gray200: var(--color-ocean-tint);
+  --untitled-ui--primary600: var(--color-ocean-main);
+  --systemflow-lite--neutral--80: var(--color-ink-muted);
+  --systemflow-lite--neutral--100: var(--color-ink-primary);
+  --systemflow-lite--primary--10: var(--color-ocean-tint);
+  --systemflow-lite--primary--60: var(--color-ocean-main);
+  --systemflow-lite--neutral--10-2: var(--color-surface-card);
+  --relume-library-lite--rl-black: var(--color-ink-primary);
+  --relume-library-lite--rl-white: var(--color-surface-card);
+  --conversion-flow-library--medium-purple: var(--color-ocean-main);
+  --conversion-flow-library--light-coral: var(--color-leaves-tint);
+  --conversion-flow-library--coral: var(--color-sunshine-deep);
+  --conversion-flow-library--sandy-brown: var(--color-sunshine-main);
   --white: white;
-  --black: black;
-  --black-2: #333;
-  --dark-grey: #9b9b9b;
-  --dim-grey: #636363;
+  --black: var(--color-ink-primary);
+  --black-2: var(--color-ink-primary);
+  --dark-grey: var(--color-ink-muted);
+  --dim-grey: var(--color-ink-muted);
   --red: #fa191980;
-  --grey: grey;
+  --grey: var(--color-ink-muted);
 }
 
 .w-layout-grid {
@@ -2177,8 +2177,8 @@ textarea.w-input, textarea.w-select {
 }
 
 body {
-  color: #333;
-  font-family: Roboto, sans-serif;
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
   font-size: 14px;
   line-height: 20px;
 }
@@ -2186,7 +2186,7 @@ body {
 h2 {
   margin-top: 20px;
   margin-bottom: 30px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 44px;
   font-weight: 900;
   line-height: 52px;
@@ -2195,18 +2195,18 @@ h2 {
 h3 {
   margin-top: 20px;
   margin-bottom: 10px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 24px;
   font-weight: 700;
   line-height: 38px;
 }
 
 h4 {
-  color: #333;
+  color: var(--color-ink-primary);
   text-transform: uppercase;
   margin-top: 10px;
   margin-bottom: 10px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 700;
   line-height: 24px;
@@ -2216,7 +2216,7 @@ h5 {
   color: gray;
   margin-top: 10px;
   margin-bottom: 10px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 14px;
   font-weight: 400;
   line-height: 20px;
@@ -2225,7 +2225,7 @@ h5 {
 p {
   color: gray;
   margin-bottom: 20px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 300;
   line-height: 32px;
@@ -2234,7 +2234,7 @@ p {
 a {
   color: gray;
   padding-bottom: 5px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
   text-decoration: none;
@@ -2243,7 +2243,7 @@ a {
 }
 
 a:hover {
-  color: #000;
+  color: var(--color-ink-primary);
   box-shadow: inset 0 -2px #000;
 }
 
@@ -2313,7 +2313,7 @@ figcaption {
   align-items: center;
   height: auto;
   padding: 0;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
   text-decoration: none;
   display: flex;
@@ -2361,10 +2361,10 @@ figcaption {
 }
 
 .main-h1 {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-top: 5px;
   margin-bottom: 0;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 14vh;
   font-weight: 400;
   line-height: 16vh;
@@ -2392,7 +2392,7 @@ figcaption {
   color: #9b9b9b;
   width: auto;
   margin-bottom: 30px;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 400;
   line-height: 32px;
@@ -2481,13 +2481,13 @@ figcaption {
 .h2 {
   margin-top: 0;
   margin-bottom: 20px;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 38px;
   line-height: 48px;
 }
 
 .h2.mail {
-  color: #333;
+  color: var(--color-ink-primary);
   margin-top: 0;
   margin-bottom: 0;
   font-size: 26px;
@@ -2522,7 +2522,7 @@ figcaption {
   align-items: flex-start;
   margin-top: 20px;
   padding-bottom: 2px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 30px;
   text-decoration: none;
@@ -2531,16 +2531,16 @@ figcaption {
 }
 
 ._w-link:hover {
-  color: #000;
+  color: var(--color-ink-primary);
 }
 
 ._w-link.social {
-  color: #333;
+  color: var(--color-ink-primary);
   letter-spacing: 0;
   text-transform: none;
   margin-top: 0;
   margin-bottom: 15px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -2588,7 +2588,7 @@ figcaption {
 }
 
 .fill-hover {
-  background-color: #000;
+  background-color: var(--color-ink-primary);
   width: 100%;
   height: 2px;
 }
@@ -2602,7 +2602,7 @@ figcaption {
 }
 
 .wrapper {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   justify-content: space-between;
   align-items: stretch;
   width: 100%;
@@ -2731,7 +2731,7 @@ figcaption {
 .light {
   color: #9b9b9b;
   margin-top: 20px;
-  font-family: Varela Round, sans-serif;
+  font-family: var(--font-body);
   font-size: 12px;
 }
 
@@ -2777,7 +2777,7 @@ figcaption {
   height: 60px;
   margin-bottom: 45px;
   padding-left: 0;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 22px;
 }
 
@@ -2788,16 +2788,16 @@ figcaption {
 }
 
 .button {
-  background-color: #000;
+  background-color: var(--color-ink-primary);
   padding: 25px 55px;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 18px;
   transition: background-color .4s, box-shadow .4s, color .4s;
 }
 
 .button:hover {
-  color: #000;
-  background-color: #fff;
+  color: var(--color-ink-primary);
+  background-color: var(--color-surface-card);
   box-shadow: inset 0 0 0 3px #000;
 }
 
@@ -2833,7 +2833,7 @@ figcaption {
 }
 
 .div-block-20 {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   flex-direction: row;
   justify-content: space-between;
   align-items: center;
@@ -2879,7 +2879,7 @@ figcaption {
 .heading-6 {
   color: #c3c3c3;
   margin-bottom: 50px;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 32px;
   line-height: 66px;
 }
@@ -2919,7 +2919,7 @@ figcaption {
 .alt-next {
   color: #9b9b9b;
   margin-bottom: 20px;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 24px;
   font-weight: 400;
   line-height: 60px;
@@ -2963,14 +2963,14 @@ figcaption {
   margin-left: 10px;
   margin-right: 10px;
   padding: 0 0 5px;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
   transition: color .2s, box-shadow .2s;
 }
 
 .link-nav:hover, .link-nav.w--current {
-  color: #000;
+  color: var(--color-ink-primary);
   box-shadow: inset 0 -3px #00000080;
 }
 
@@ -3040,7 +3040,7 @@ figcaption {
   color: gray;
   margin-bottom: 0;
   margin-left: 0;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 70px;
   font-weight: 400;
   line-height: 60px;
@@ -3048,9 +3048,9 @@ figcaption {
 }
 
 .big-link {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-bottom: 10px;
-  font-family: Palatino Linotype, Book Antiqua, Palatino, serif;
+  font-family: var(--font-body);
   font-size: 50px;
   line-height: 80px;
 }
@@ -3162,11 +3162,11 @@ figcaption {
 
 .cf-navigation-4-link {
   box-shadow: none;
-  color: #000;
+  color: var(--color-ink-primary);
   align-items: center;
   margin-bottom: 20px;
   margin-left: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 30px;
   line-height: 187%;
   text-decoration: none;
@@ -3175,7 +3175,7 @@ figcaption {
 
 .cf-navigation-4-link.w--current {
   box-shadow: none;
-  color: #1c0309;
+  color: var(--color-ink-primary);
   padding-left: 0;
   font-style: normal;
   font-weight: 400;
@@ -3233,7 +3233,7 @@ figcaption {
 
 .cf-close-button {
   cursor: pointer;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   align-items: center;
   padding: 25px 44px;
   transition: opacity .2s;
@@ -3247,15 +3247,15 @@ figcaption {
 }
 
 .cf-connect-text {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 500;
 }
 
 .cf-menu-text {
-  color: #000;
+  color: var(--color-ink-primary);
   letter-spacing: .8px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   line-height: 125%;
 }
@@ -3266,7 +3266,7 @@ figcaption {
 
 .cf-close-text {
   text-transform: uppercase;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
 }
 
@@ -3309,8 +3309,8 @@ figcaption {
 }
 
 .cf-menu-line._2 {
-  color: #000;
-  background-color: #1c0309;
+  color: var(--color-ink-primary);
+  background-color: var(--color-sunshine-main);
   width: 26.5px;
   height: 2px;
   margin-bottom: 0;
@@ -3318,8 +3318,8 @@ figcaption {
 }
 
 .cf-menu-line._1 {
-  color: #000;
-  background-color: #1c0309;
+  color: var(--color-ink-primary);
+  background-color: var(--color-sunshine-main);
   width: 14px;
   height: 2px;
   margin-bottom: 10px;
@@ -3337,7 +3337,7 @@ figcaption {
 .cf-menu-navigation-wrap {
   z-index: 10000000;
   opacity: 0;
-  background-color: #e9e9e9;
+  background-color: var(--color-ocean-tint);
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -3371,7 +3371,7 @@ figcaption {
 }
 
 .cf-pink-line {
-  background-color: #ff4f11;
+  background-color: var(--color-sunshine-main);
   width: 46px;
   height: 2px;
   margin-right: 20px;
@@ -3431,14 +3431,14 @@ figcaption {
 }
 
 .rl_section_header62 {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
 }
 
 .rl-text-style-medium {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.5;
@@ -3487,20 +3487,20 @@ figcaption {
 }
 
 .rl-heading-style-h1 {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .rl-text-style-subheading {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
@@ -3587,14 +3587,14 @@ figcaption {
 }
 
 .cf-testimonial-black-name {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   line-height: 175%;
 }
 
 .cf-testimonial-italic-text {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-bottom: 8px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-style: italic;
   font-weight: 600;
@@ -3613,7 +3613,7 @@ figcaption {
   color: #000000e6;
   max-width: 510px;
   margin-bottom: 48px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   line-height: 155%;
@@ -3653,12 +3653,12 @@ figcaption {
 }
 
 .cf-82px-heading---black {
-  color: #000;
+  color: var(--color-ink-primary);
   text-align: center;
   max-width: 990px;
   margin-top: 0;
   margin-bottom: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 82px;
   font-weight: 700;
   line-height: 100%;
@@ -3735,11 +3735,11 @@ figcaption {
 
 .cf-call-arrow-button:hover {
   filter: invert();
-  background-color: #fff;
+  background-color: var(--color-surface-card);
 }
 
 .cf-call-arrow-button.header-4 {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
 }
 
 .cf-gradient-span {
@@ -3747,7 +3747,7 @@ figcaption {
   background-image: linear-gradient(to right, #b16cea 20%, #ff5e69 60%, #ff8a56 80%, #ffa84b);
   -webkit-background-clip: text;
   background-clip: text;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
 }
 
 .cf-heading-part-1 {
@@ -3777,7 +3777,7 @@ figcaption {
 }
 
 .cf-hero-section-4 {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   overflow: hidden;
 }
 
@@ -3797,7 +3797,7 @@ figcaption {
 }
 
 .cf-logos-text {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 500;
   line-height: 133%;
@@ -3825,7 +3825,7 @@ figcaption {
 .cf-testimonial-name-position {
   color: #0d0e10;
   margin-bottom: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-style: normal;
   font-weight: 500;
@@ -3835,7 +3835,7 @@ figcaption {
 .cf-testimonial-text---italic {
   color: #0d0e10;
   margin-bottom: 14px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-style: italic;
   font-weight: 600;
@@ -3844,7 +3844,7 @@ figcaption {
 
 .cf-hero-testimonial-contain {
   z-index: 1;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border-radius: 16px;
   max-width: 360px;
   padding: 24px 32px;
@@ -3875,7 +3875,7 @@ figcaption {
   color: #0d0e10e6;
   align-items: center;
   margin-top: 32px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 150%;
   display: flex;
@@ -3908,7 +3908,7 @@ figcaption {
 
 .cf-button-text {
   z-index: 1;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   position: relative;
 }
 
@@ -3942,10 +3942,10 @@ figcaption {
 }
 
 .cf-64px-heading {
-  color: #000;
+  color: var(--color-ink-primary);
   margin-top: 0;
   margin-bottom: 32px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 64px;
   font-weight: 700;
   line-height: 105%;
@@ -3984,7 +3984,7 @@ figcaption {
 .cf-review-text---18px---italic {
   color: #0d0e10e6;
   letter-spacing: -.16px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-style: italic;
   font-weight: 500;
@@ -4042,7 +4042,7 @@ figcaption {
   justify-content: flex-start;
   align-items: center;
   padding: 10px 10px 10px 4px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 22px;
   font-weight: 600;
   line-height: 140%;
@@ -4054,7 +4054,7 @@ figcaption {
 
 .cf-bio-text {
   color: #0d0e10e6;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   line-height: 150%;
@@ -4097,7 +4097,7 @@ figcaption {
 
 .cf-review-text {
   color: #0d0e10e6;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   line-height: 150%;
@@ -4146,11 +4146,11 @@ figcaption {
 }
 
 .cf-58px-heading {
-  color: #000;
+  color: var(--color-ink-primary);
   letter-spacing: -2.5px;
   margin-top: 0;
   margin-bottom: 48px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 58px;
   font-weight: 700;
   line-height: 110%;
@@ -4328,7 +4328,7 @@ figcaption {
 }
 
 .cf-webflow-link:hover {
-  color: #599ffa;
+  color: var(--color-ocean-tint);
   text-decoration: none;
 }
 
@@ -4343,7 +4343,7 @@ figcaption {
 .cf-copyright-text {
   color: #fff;
   text-align: center;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 133%;
 }
@@ -4401,7 +4401,7 @@ figcaption {
   color: #ffffffbf;
   letter-spacing: -.16px;
   margin-bottom: 10px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   line-height: 178%;
@@ -4434,13 +4434,13 @@ figcaption {
 
 .cf-footer-paragraph-18px.heading {
   letter-spacing: .16px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
 }
 
 .cf-footer-paragraph-18px.heading.black {
   color: #0d0e10;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
 }
 
 .cf-footer-column {
@@ -4463,7 +4463,7 @@ figcaption {
   color: #fff;
   background-color: #fc6b5c4d;
   border-radius: 5px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 500;
 }
@@ -4478,7 +4478,7 @@ figcaption {
   border-radius: 100px;
   padding-left: 40px;
   padding-right: 40px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
 }
@@ -4632,7 +4632,7 @@ figcaption {
 
 .cf-logo-text {
   letter-spacing: -.32px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 32px;
   font-weight: 700;
   line-height: 106%;
@@ -4662,7 +4662,7 @@ figcaption {
 }
 
 .cf-navigation-1-logo {
-  color: #000;
+  color: var(--color-ink-primary);
   align-items: center;
   margin-bottom: 0;
   padding-top: 0;
@@ -4686,7 +4686,7 @@ figcaption {
   max-width: 1240px;
   margin-top: 150px;
   margin-bottom: 100px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   display: flex;
 }
 
@@ -4724,7 +4724,7 @@ figcaption {
   justify-content: center;
   align-items: center;
   padding: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
@@ -4745,7 +4745,7 @@ figcaption {
 .uui-text-size-medium {
   color: var(--untitled-ui--gray600);
   letter-spacing: normal;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -4755,7 +4755,7 @@ figcaption {
   letter-spacing: 0;
   margin-top: 0;
   margin-bottom: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.5rem;
   font-weight: 600;
   line-height: 1.4;
@@ -4798,7 +4798,7 @@ figcaption {
   align-items: center;
   margin-bottom: 1rem;
   padding: .25rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: .75rem;
   font-weight: 500;
   display: flex;
@@ -4850,7 +4850,7 @@ figcaption {
   margin-left: .5rem;
   margin-right: .5rem;
   padding: .5rem .25rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   text-decoration: none;
   transition: all .3s;
@@ -4889,7 +4889,7 @@ figcaption {
 .uui-text-size-large {
   color: var(--untitled-ui--gray600);
   letter-spacing: normal;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.125rem;
   line-height: 1.5;
 }
@@ -4898,7 +4898,7 @@ figcaption {
   color: var(--untitled-ui--gray900);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 3rem;
   font-weight: 600;
   line-height: 1.2;
@@ -4907,7 +4907,7 @@ figcaption {
 .uui-heading-subheading {
   color: var(--untitled-ui--primary600);
   margin-bottom: .75rem;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5;
@@ -4954,7 +4954,7 @@ figcaption {
 }
 
 .sysf-body-text.sysf-m.sysf-s-m-b-0 {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 25px;
 }
@@ -4971,7 +4971,7 @@ figcaption {
   letter-spacing: -.014em;
   margin-top: 0;
   margin-bottom: .5rem;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.2rem;
   font-weight: 600;
   line-height: 1.5;
@@ -5179,15 +5179,15 @@ figcaption {
 
 .link-2 {
   color: #3b3939;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.5em;
   font-weight: 500;
   line-height: 2em;
 }
 
 .collection-item {
-  color: #000;
-  font-family: Montserrat, sans-serif;
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
   font-weight: 500;
 }
 
@@ -5283,7 +5283,7 @@ figcaption {
   color: var(--relume-library-lite--rl-black);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.5;
@@ -5298,7 +5298,7 @@ figcaption {
   color: var(--relume-library-lite--rl-black);
   margin-top: 0;
   margin-bottom: 2rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 3rem;
   font-weight: 700;
   line-height: 1.2;
@@ -5340,10 +5340,10 @@ figcaption {
 }
 
 .rich-text-block {
-  color: #333;
+  color: var(--color-ink-primary);
   margin-bottom: 30px;
   padding-bottom: 0;
-  font-family: Roboto, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 400;
 }
@@ -5492,10 +5492,10 @@ figcaption {
 .cf-nav-2-button {
   color: #f0f9f5;
   letter-spacing: .4px;
-  background-color: #000;
+  background-color: var(--color-ink-primary);
   border-radius: 12px;
   padding: 16px 36px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   transition: background-color .23s;
@@ -5518,7 +5518,7 @@ figcaption {
   justify-content: center;
   align-items: center;
   padding: 20px 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   font-weight: 500;
   transition: color .26s;
@@ -5550,7 +5550,7 @@ figcaption {
   margin-top: 0;
   margin-bottom: 0;
   margin-right: 10px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 24px;
   font-weight: 700;
   line-height: 28px;
@@ -5575,7 +5575,7 @@ figcaption {
 }
 
 .cf-resource-visual-item {
-  color: #000;
+  color: var(--color-ink-primary);
   flex-direction: column;
   align-items: flex-start;
   text-decoration: none;
@@ -5593,7 +5593,7 @@ figcaption {
 
 .cf-nav-dropdown-title-para {
   color: #0b141f;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 28px;
 }
@@ -5601,7 +5601,7 @@ figcaption {
 .cf-nav-dropdown-title {
   color: #0b141f;
   margin-bottom: 10px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 48px;
   font-weight: 700;
   line-height: 54px;
@@ -5617,7 +5617,7 @@ figcaption {
 }
 
 .cf-navigation-drop-container {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border-radius: 10px;
   flex-direction: column;
   width: 90%;
@@ -5630,7 +5630,7 @@ figcaption {
 }
 
 .cf-dropdown-list-contain {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   width: 100%;
   max-width: none;
   margin-left: auto;
@@ -5684,7 +5684,7 @@ figcaption {
   margin-top: 0;
   margin-bottom: 0;
   margin-right: 20px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
 }
 
 .cf-nav-visual-image {
@@ -5708,7 +5708,7 @@ figcaption {
 
 .cf-visual-features-item.navbar {
   color: #0d0e10;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border-radius: 0;
   padding: 40px;
   text-decoration: none;
@@ -5716,10 +5716,10 @@ figcaption {
 
 .cf-visual-features-item.navbar {
   color: #0d0e10;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border-radius: 0;
   padding: 40px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 18px;
   line-height: 125%;
 }
@@ -5820,10 +5820,10 @@ figcaption {
 
 .cf-nav-5-button {
   color: #fff;
-  background-color: #000;
+  background-color: var(--color-ink-primary);
   border-radius: 80px;
   padding: 14px 26px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 600;
   line-height: 28px;
@@ -5837,11 +5837,11 @@ figcaption {
 .cf-nav-links {
   box-shadow: none;
   outline-offset: 0px;
-  color: #000;
+  color: var(--color-ink-primary);
   outline: 3px #000;
   padding-top: 20px;
   padding-bottom: 20px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 16px;
   font-weight: 500;
   line-height: 28px;
@@ -5866,7 +5866,7 @@ figcaption {
   align-items: stretch;
   margin-left: auto;
   margin-right: auto;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   display: flex;
   position: absolute;
   inset: 0% 0% 0% auto;
@@ -5891,7 +5891,7 @@ figcaption {
 
 .cf-nav-4-wrapper {
   z-index: 1;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border-radius: 100px;
   justify-content: space-between;
   align-items: center;
@@ -5935,7 +5935,7 @@ figcaption {
   color: var(--relume-library-lite--rl-white);
   text-align: center;
   padding: .5rem 1.25rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -5948,7 +5948,7 @@ figcaption {
   text-align: center;
   background-color: #0000;
   padding: .5rem 1.25rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -5967,20 +5967,20 @@ figcaption {
 }
 
 .rl_navbar1_dropdown-link {
-  color: #000;
+  color: var(--color-ink-primary);
   padding: .5rem 1rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
 }
 
 .rl_navbar1_dropdown-link.w--current {
-  color: #000;
+  color: var(--color-ink-primary);
 }
 
 .rl_navbar1_dropdown-list.w--open {
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   border: 1px solid #000;
   padding: .5rem;
 }
@@ -6004,7 +6004,7 @@ figcaption {
 .rl_navbar1_dropdown-toggle {
   color: var(--relume-library-lite--rl-black);
   padding: .5rem 2.5rem .5rem 1rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.5;
@@ -6015,7 +6015,7 @@ figcaption {
   color: var(--systemflow-lite--neutral--80);
   background-color: #0000;
   padding: .5rem 1rem;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.05rem;
   font-weight: 400;
   line-height: 1.5;
@@ -6115,7 +6115,7 @@ figcaption {
 }
 
 .cf-connect-text-2 {
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 20px;
   font-weight: 500;
 }
@@ -6134,7 +6134,7 @@ figcaption {
 }
 
 .cf-pink-line-2 {
-  background-color: #ff4f11;
+  background-color: var(--color-sunshine-main);
   width: 46px;
   height: 2px;
   margin-right: 20px;
@@ -6147,11 +6147,11 @@ figcaption {
 }
 
 .cf-navigation-4-link-2 {
-  color: #000;
+  color: var(--color-ink-primary);
   align-items: center;
   margin-bottom: 20px;
   margin-left: 0;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-size: 30px;
   line-height: 187%;
   text-decoration: none;
@@ -6159,7 +6159,7 @@ figcaption {
 }
 
 .cf-navigation-4-link-2.w--current {
-  color: #1c0309;
+  color: var(--color-ink-primary);
   padding-left: 0;
   font-style: normal;
   font-weight: 400;
@@ -6192,7 +6192,7 @@ figcaption {
 
 .cf-close-text-2 {
   text-transform: uppercase;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
 }
 
@@ -6210,7 +6210,7 @@ figcaption {
 
 .cf-close-button-2 {
   cursor: pointer;
-  background-color: #fff;
+  background-color: var(--color-surface-card);
   align-items: center;
   padding: 25px 44px;
   transition: opacity .2s;
@@ -6241,7 +6241,7 @@ figcaption {
 .cf-menu-navigation-wrap-2 {
   z-index: 10000000;
   opacity: 0;
-  background-color: #e9e9e9;
+  background-color: var(--color-ocean-tint);
   flex-direction: column;
   justify-content: center;
   align-items: center;
@@ -6255,8 +6255,8 @@ figcaption {
 }
 
 .cf-menu-line-2._2 {
-  color: #000;
-  background-color: #1c0309;
+  color: var(--color-ink-primary);
+  background-color: var(--color-sunshine-main);
   width: 26.5px;
   height: 2px;
   margin-bottom: 0;
@@ -6264,8 +6264,8 @@ figcaption {
 }
 
 .cf-menu-line-2._1 {
-  color: #000;
-  background-color: #1c0309;
+  color: var(--color-ink-primary);
+  background-color: var(--color-sunshine-main);
   width: 14px;
   height: 2px;
   margin-bottom: 10px;
@@ -6282,9 +6282,9 @@ figcaption {
 }
 
 .cf-menu-text-2 {
-  color: #000;
+  color: var(--color-ink-primary);
   letter-spacing: .8px;
-  font-family: Montserrat, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   line-height: 125%;
 }
@@ -6419,7 +6419,7 @@ figcaption {
   color: var(--relume-library-lite--rl-black);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.5;
@@ -6434,7 +6434,7 @@ figcaption {
   color: var(--relume-library-lite--rl-black);
   margin-top: 0;
   margin-bottom: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+  font-family: var(--font-body);
   font-size: 3rem;
   font-weight: 700;
   line-height: 1.2;
@@ -6627,7 +6627,7 @@ figcaption {
   }
 
   .rl-text-style-medium {
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-body);
     font-size: 1.25rem;
   }
 
@@ -6641,7 +6641,7 @@ figcaption {
   }
 
   .rl-heading-style-h1, .rl-text-style-subheading {
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-body);
   }
 
   .container-4 {
@@ -6654,7 +6654,7 @@ figcaption {
   }
 
   .gallery-link {
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-body);
     font-weight: 500;
   }
 
@@ -6763,8 +6763,8 @@ figcaption {
   }
 
   .link-2 {
-    color: #000;
-    font-family: Montserrat, sans-serif;
+    color: var(--color-ink-primary);
+    font-family: var(--font-body);
     font-size: 1.75em;
     font-weight: 500;
     line-height: 2.5em;
@@ -6775,7 +6775,7 @@ figcaption {
   }
 
   .project-tools-heading {
-    color: #626161;
+    color: var(--color-ink-muted);
     margin-bottom: 0;
     font-size: 1.3rem;
   }
@@ -7491,7 +7491,7 @@ figcaption {
   }
 
   .cf-nav-2-menu {
-    background-color: #fff;
+    background-color: var(--color-surface-card);
     display: none;
     position: absolute;
     box-shadow: 0 10px 20px #0003;
@@ -7511,14 +7511,14 @@ figcaption {
   }
 
   .cf-nav-5-menu-button {
-    color: #000;
+    color: var(--color-ink-primary);
     padding-top: 5px;
     padding-bottom: 5px;
     padding-right: 0;
   }
 
   .cf-nav-5-menu-button.w--open {
-    color: #000;
+    color: var(--color-ink-primary);
     background-color: #0000;
   }
 
@@ -7554,7 +7554,7 @@ figcaption {
   }
 
   .cf-nav-menu {
-    background-color: #fff;
+    background-color: var(--color-surface-card);
     max-width: none;
     padding-top: 10px;
     padding-bottom: 28px;
@@ -7570,7 +7570,7 @@ figcaption {
   }
 
   .rl_menu-icon_line-bottom {
-    background-color: #000;
+    background-color: var(--color-ink-primary);
     width: 24px;
     height: 2px;
     padding-bottom: 0;
@@ -7585,7 +7585,7 @@ figcaption {
   }
 
   .rl_menu-icon_line-middle {
-    background-color: #000;
+    background-color: var(--color-ink-primary);
     justify-content: center;
     align-items: center;
     width: 24px;
@@ -7598,7 +7598,7 @@ figcaption {
   }
 
   .rl_menu-icon_line-top {
-    background-color: #000;
+    background-color: var(--color-ink-primary);
     width: 24px;
     height: 2px;
     padding-bottom: 0;
@@ -7678,20 +7678,20 @@ figcaption {
     color: var(--untitled-ui--primary600);
     padding-left: 1rem;
     padding-right: 1rem;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Oxygen, Ubuntu, Cantarell, Fira Sans, Droid Sans, Helvetica Neue, sans-serif;
+    font-family: var(--font-body);
     font-weight: 600;
   }
 
   .rl_navbar1_menu {
     outline-offset: 0px;
-    color: #6b6b6b;
+    color: var(--color-ink-muted);
     -webkit-text-fill-color: inherit;
-    background-color: #fff;
+    background-color: var(--color-surface-card);
     background-clip: border-box;
     border: 1px solid #fff;
     outline: 3px #333;
     padding: .25rem 0% .125rem;
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-body);
     text-decoration: none;
     position: static;
     overflow: auto;
@@ -7766,7 +7766,7 @@ figcaption {
   }
 
   .vertical-social {
-    background-color: #fff;
+    background-color: var(--color-surface-card);
     flex-direction: row;
     justify-content: space-around;
     width: 100%;
@@ -8194,7 +8194,7 @@ figcaption {
   }
 
   .cf-webflow-link:hover {
-    color: #599ffa;
+    color: var(--color-ocean-tint);
   }
 
   .cf-copyright-text {
@@ -8638,7 +8638,7 @@ figcaption {
   }
 
   .vertical-social {
-    background-color: #fff;
+    background-color: var(--color-surface-card);
     height: 60px;
     position: relative;
     inset: auto 0 0;
@@ -8954,7 +8954,7 @@ figcaption {
 
   .rl-text-style-subheading {
     color: #fff;
-    font-family: Montserrat, sans-serif;
+    font-family: var(--font-body);
     font-size: 14px;
     display: flex;
     position: relative;

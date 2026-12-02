@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Nunito_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 import { PortfolioNavigation } from "@/components/portfolio/PortfolioNavigation";
 import { PortfolioFooter } from "@/components/portfolio/PortfolioFooter";
@@ -6,6 +8,18 @@ import "./portfolio.css";
 import "./globals.css";
 
 const assets = "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03";
+
+const handwriting = localFont({
+  src: "../storybook/fonts/Handwriting-Regular.ttf",
+  variable: "--font-handwriting",
+  display: "swap",
+  declarations: [{ prop: "size-adjust", value: "200%" }],
+});
+
+const nunitoSans = Nunito_Sans({
+  subsets: ["latin"],
+  variable: "--font-nunito-sans",
+});
 
 export const metadata: Metadata = {
   icons: {
@@ -16,21 +30,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${handwriting.variable} ${nunitoSans.variable}`}
+    >
       <head>
         <link rel="preconnect" href="https://cdn.prod.website-files.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        {/* This stylesheet is shared by every route through the App Router layout. */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:wght@300;400;500;600;700&family=Varela+Round&display=swap"
-        />
       </head>
       <body>
         <PortfolioNavigation />

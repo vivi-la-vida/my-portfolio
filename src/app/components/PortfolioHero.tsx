@@ -9,7 +9,7 @@ export function PortfolioHero() {
             <div className="rl_header62_component">
               <div className="uui-heading-subheading">{"Hey 👋"}</div>
               <div className="rl_header62_spacing-block-1" />
-              <h1 className="rl-heading-style-h1">{"I'm Vivianna Mo"}</h1>
+              <h1 className="rl-heading-style-h1">{"I'm "}<span>Vivianna Mo</span></h1>
               <div className="rl_header62_spacing-block-2" />
               <p className="rl-text-style-medium">
                 {
