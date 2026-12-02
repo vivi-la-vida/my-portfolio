@@ -13,7 +13,7 @@ export default function HomePage() {
   return (
     <div className={styles.home}>
       <PortfolioHero />
-      <RecentWorks />
+      <RecentWorks id="selected-works" />
       <TeaChatSection />
     </div>
   );

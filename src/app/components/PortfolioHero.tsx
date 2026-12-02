@@ -13,7 +13,7 @@ export function PortfolioHero() {
             <path d="M3 9C43 30 65 0 100 10S161 28 209 11 255 4 291 12 333 13 354 7 390 6 408 13 434 17 447 9" />
           </svg>
           <div className={styles.introMeasure}>
-            <p>I design interfaces, make art, and build games. I’m studying game design and development at Duke University.</p>
+            <p>I combine code, design, and storytelling to create playful experiences that invite curiosity and connection in both physical and virtual spaces.</p>
             <HeroMiniCarousel />
           </div>
         </div>

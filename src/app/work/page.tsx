@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { RecentWorks } from "../components/RecentWorks";
 import { ProjectGrid } from "./components/ProjectGrid";
 import { workProjects } from "./components/projects";
 
@@ -32,15 +33,7 @@ export default function WorksPage() {
               </div>
             </div>
             <div className="uui-blog02_component">
-              <section
-                aria-labelledby="recent-works-title"
-                className="works-gallery"
-              >
-                <h2 id="recent-works-title">Recent Works</h2>
-                <ProjectGrid
-                  projects={workProjects.filter(({ category }) => category === "recent")}
-                />
-              </section>
+              <RecentWorks />
               <section
                 aria-labelledby="archived-works-title"
                 className="works-gallery"

@@ -156,8 +156,8 @@
 .rail {
   --section-progress: 0;
   position: sticky;
-  top: 1rem;
-  max-height: calc(100dvh - 2rem);
+  top: calc(var(--portfolio-header-height) + 1rem);
+  max-height: calc(100dvh - var(--portfolio-header-height) - 2rem);
   overflow: auto;
   padding: .75rem .85rem 1rem .25rem;
   border-inline-end: 2px solid var(--color-ocean-tint);
@@ -532,7 +532,7 @@
 
   .rail {
     z-index: 3;
-    top: 0;
+    top: var(--portfolio-header-height);
     max-height: none;
     overflow: visible;
     margin-bottom: 1.2rem;

@@ -63,15 +63,16 @@ export function ScrollProgressOutline({ sections }: { sections: SectionLink[] })
         const scrollTop = window.scrollY;
         const bounds = article.getBoundingClientRect();
         const maxScroll = (document.scrollingElement ?? document.documentElement).scrollHeight - viewport;
+        const headerOffset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
         const marker = mobile.matches
-          ? outline.offsetHeight + 12
-          : Math.min(112, viewport * .2);
+          ? headerOffset + outline.offsetHeight + 12
+          : Math.max(headerOffset + 12, Math.min(112, viewport * .2));
         const end = Math.min(maxScroll, bounds.bottom + scrollTop - marker);
         const stops = targets.map((section, index) => {
           if (index === 0) return bounds.top + scrollTop - marker;
           if (!section) return end;
           const margin = parseFloat(getComputedStyle(section).scrollMarginTop) || 0;
-          return Math.min(end, section.getBoundingClientRect().top + scrollTop - Math.max(marker, margin));
+          return Math.min(end, section.getBoundingClientRect().top + scrollTop - Math.max(marker, headerOffset + margin));
         });
         stops.push(end);
 

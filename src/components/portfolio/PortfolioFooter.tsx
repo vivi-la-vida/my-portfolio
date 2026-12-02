@@ -1,66 +1,31 @@
-import Link from "next/link";
-import { PortfolioImage } from "./PortfolioImage";
-import { portfolioLinks } from "./links";
+import { PortfolioBrand } from "./PortfolioBrand";
+import { DiscordContact } from "./DiscordContact";
+import styles from "./portfolio-footer.module.css";
 
-const socialLinks = [
-  {
-    href: "https://www.linkedin.com/in/viviannamo/",
-    label: "LinkedIn",
-    icon: "6712c788bcb0f9b2e7546d7f_linkedin.png",
-  },
-  {
-    href: "https://wp.nyu.edu/viviannamo/",
-    label: "WordPress",
-    icon: "6712c788bcb0f9b2e7546d98_wordpress.png",
-  },
-  {
-    href: "https://github.com/vkm9594",
-    label: "GitHub",
-    icon: "6712e48a1f308d434ae709e1_github.png",
-  },
-  {
-    href: "mailto:vkm9594@nyu.edu",
-    label: "Email",
-    icon: "6712c788bcb0f9b2e7546dd1_mail-p-500.png",
-  },
+const socials: { label: string; href?: string; icon: string }[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/viviannamo/", icon: "M5 9v11M5 4v.1M11 20V9m0 5c1-6 9-6 9 0v6" },
+  { label: "Email", href: "mailto:vkm9594@nyu.edu", icon: "M3 6q8-1 18 0l-.3 13q-9 .5-17 0zM3 7l9 7 9-7" },
+  { label: "Discord", icon: "M8 7 6 5c-2 1-4 5-4 11l4 3 2-3m8-9 2-2c2 1 4 5 4 11l-4 3-2-3M6 15q6 3 12 0M8 7q4-2 8 0m-7 5h.1m5.8 0h.1" },
+  { label: "Instagram", href: "https://www.instagram.com/vvnanamo", icon: "M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4zm9 9a4 4 0 1 1-8 0 4 4 0 1 1 8 0zm1.6-5.5h.1" },
 ];
 
 export function PortfolioFooter() {
   return (
-    <footer className="footer">
-      <div className="container-5">
-        <div className="footer-wrapper-three">
-          <nav className="footer-block-three" aria-label="Footer navigation">
-            {portfolioLinks.map(({ href, label }) => (
-              <Link key={href} href={href} className="footer-link-three">
-                {label}
-              </Link>
-            ))}
-          </nav>
-          <div className="footer-social-block-three">
-            {socialLinks.map(({ href, label, icon }) => (
-              <a
-                key={href}
-                href={href}
-                className="footer-social-link-three w-inline-block"
-                aria-label={label}
-              >
-                <PortfolioImage
-                  src={`https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/${icon}`}
-                  loading="lazy"
-                  width={20}
-                  height={20}
-                  alt=""
-                />
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="footer-divider-two" />
-        <div className="footer-bottom">
-          <div className="footer-copyright">© 2026 Vivianna Mo.</div>
-        </div>
-      </div>
+    <footer className={styles.footer}>
+      <ul className={styles.socials} aria-label="Social and contact">
+        {socials.map(({ label, href, icon }) => {
+          const mark = <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>;
+          return (
+            <li key={label}>
+              {href
+                ? <a href={href} aria-label={label} title={label}>{mark}</a>
+                : <DiscordContact>{mark}</DiscordContact>}
+            </li>
+          );
+        })}
+      </ul>
+      <PortfolioBrand className={styles.brand} />
+      <p className={styles.copyright}>© 2026 Vivianna Mo.</p>
     </footer>
   );
 }
