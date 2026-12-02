@@ -1,18 +1,58 @@
 import type { Metadata } from "next";
+import { SketchButton } from "@/components/ui/SketchButton";
+import { ExperienceTimeline } from "./components/ExperienceTimeline";
+import { education, skills, summary } from "./data/resumeData";
+import styles from "./resume.module.css";
 
 export const metadata: Metadata = { title: "Resume | Vivianna Mo" };
 
 export default function ResumePage() {
   return (
-    <article style={{ maxWidth: "70ch", margin: "4rem auto", padding: "0 1.5rem" }}>
-      <h1>Resume</h1>
-      <p>Vivianna Mo · Game designer, interaction designer, and multimedia artist</p>
-      <h2>Education</h2>
-      <ul>
-        <li>Duke University · Graduate studies in Game Design, Development, and Innovation</li>
-        <li>New York University · Interactive Media Arts</li>
-      </ul>
-      <p><a href="https://www.linkedin.com/in/viviannamo/">View my LinkedIn profile</a></p>
+    <article className={styles.resume}>
+      <header className={styles.header}>
+        <div className={styles.titleRow}>
+          <h1><span className={styles.printName}>Vivianna Mo · </span>Resume</h1>
+          <div className={styles.download}>
+            <SketchButton href="/vivianna-mo-resume.pdf" download="Vivianna-Mo-Resume.pdf">Download PDF ↗</SketchButton>
+          </div>
+        </div>
+        <p className={styles.summary}>{summary}</p>
+      </header>
+      <div className={styles.columns}>
+        <div className={styles.mainColumn}>
+          <ExperienceTimeline />
+        </div>
+        <aside className={styles.reference} aria-label="Education and skills">
+          <section aria-labelledby="education-heading">
+            <h2 id="education-heading">Education</h2>
+            <div className={styles.entries}>
+              {education.map(({ school, dates, degree, details }) => (
+                <div className={styles.entry} key={school}>
+                  <h3>{school}</h3>
+                  <div className={styles.metadata}>{dates}</div>
+                  <p>{degree}</p>
+                  {details.length > 0 && (
+                    <ul className={styles.bullets}>
+                      {details.map((detail) => <li key={detail}>{detail}</li>)}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </section>
+          <section aria-labelledby="skills-heading">
+            <h2 id="skills-heading">Skills</h2>
+            <div className={styles.entries}>
+              {skills.map(({ category, details }) => (
+                <div className={styles.entry} key={category}>
+                  <h3>{category}</h3>
+                  <p>{details}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        </aside>
+      </div>
     </article>
   );
 }

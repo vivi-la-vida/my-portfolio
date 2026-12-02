@@ -122,11 +122,17 @@
 }
 
 .tea {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(1.4rem, 5vw, 5rem);
-  padding-block: 1rem clamp(3rem, 7vw, 6rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  width: min(100%, 65rem);
+  margin: 1rem auto clamp(3rem, 7vw, 6rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border: var(--home-border);
+  border-radius: var(--home-radius);
+  background: var(--color-surface-card);
+  box-shadow: 4px 4px var(--color-ocean-tint);
 }
 :global(#main-content) .tea h2 { margin: 0; }
 .tea p { max-width: 45ch; margin: .6rem 0 0; color: var(--color-ink-muted); }
@@ -143,24 +149,55 @@
   border-radius: 25% 60%;
   rotate: -7deg;
 }
-.stamps {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  gap: .6rem;
-  width: min(100%, 31rem);
-  justify-self: end;
-  margin: 0;
-  padding: clamp(1rem, 3vw, 2.25rem);
+.postcardSocials {
+  display: grid;
+  align-content: center;
+  padding-inline-start: clamp(1.25rem, 3vw, 2.5rem);
+  border-inline-start: 1px solid var(--color-ocean-tint);
+}
+.contactForm,
+.contactFields,
+.contactForm label {
+  display: grid;
+  gap: .65rem;
+  min-width: 0;
+}
+.contactFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.contactForm label { gap: .2rem; font-weight: 700; }
+.contactForm :is(input, textarea) {
+  width: 100%;
+  padding: .45rem .65rem;
+  border: 1px solid var(--color-ocean-main);
+  border-radius: .45rem .55rem .4rem .5rem;
+  background: var(--color-bg-paper);
+  color: var(--color-ink-primary);
+  font: inherit;
+}
+.contactForm textarea { resize: vertical; }
+.contactForm :is(input, textarea):focus-visible {
+  outline: 2px solid var(--color-ocean-main);
+  outline-offset: 2px;
+}
+.contactForm button {
+  justify-self: start;
+  padding: .55rem .85rem;
   border: var(--home-border);
   border-radius: var(--home-radius);
-  background: var(--color-surface-card);
-  box-shadow: 4px 4px var(--color-ocean-tint);
-  list-style: none;
-  rotate: 2deg;
+  background: var(--color-ocean-main);
+  color: var(--color-surface-card);
+  cursor: pointer;
 }
-.stamps::before {
+.contactForm button:hover { background: var(--color-ocean-hover); }
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tea::before {
   content: "";
   position: absolute;
   top: -.65rem;
@@ -175,7 +212,7 @@
 .stamps li:nth-child(2) { --wash: var(--color-leaves-tint); }
 .stamps li:nth-child(3) { --wash: var(--color-sunshine-main); }
 .stamps li:nth-child(4) { --wash: color-mix(in srgb, #e6bbcc 58%, var(--color-surface-card)); }
-.stamps a {
+.stamps :is(a, button) {
   display: grid;
   place-items: center;
   width: clamp(2.75rem, 5vw, 4rem);
@@ -184,9 +221,11 @@
   border-radius: 3px 5px 4px 3px;
   background: var(--wash);
   color: var(--color-ink-primary);
+  padding: 0;
+  cursor: pointer;
   transition: translate .2s ease, rotate .2s ease;
 }
-.stamps a:is(:hover, :focus-visible) { translate: 0 -.25rem; rotate: -6deg; }
+.stamps :is(a, button):is(:hover, :focus-visible) { translate: 0 -.25rem; rotate: -6deg; }
 .stamps svg { width: 58%; stroke-width: 1.65; }
 .visuallyHidden {
   position: absolute;
@@ -200,10 +239,17 @@
   .hero { min-height: auto; gap: .5rem; }
   .heroGrid, .tea { grid-template-columns: minmax(0, 1fr); }
   .heroGrid { gap: 1rem; }
-  .stamps { justify-self: start; rotate: 1deg; }
+  .postcardSocials {
+    padding: 1.25rem 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--color-ocean-tint);
+  }
+}
+@media (max-width: 440px) {
+  .contactFields { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   :global(html):has(.home) { scroll-behavior: auto; }
   .miniCard { animation: none; }
-  .scrollCue, .stamps a { transition: none; }
+  .scrollCue, .stamps :is(a, button) { transition: none; }
 }
