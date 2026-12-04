@@ -39,7 +39,7 @@ function Navigation({ pathname }: { pathname: string }) {
     const hero = pathname === "/" ? document.getElementById("home-hero") : null;
     const root = document.documentElement;
     const updateReveal = () => {
-      if (hero) setPastHero(hero.getBoundingClientRect().bottom <= bar.offsetHeight + 17);
+      if (hero) setPastHero(hero.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom + 1);
     };
     const measure = () => {
       root.style.setProperty("--portfolio-header-height", `${bar.offsetHeight}px`);
@@ -209,7 +209,7 @@ function Navigation({ pathname }: { pathname: string }) {
     <header
       ref={header}
       className="cf-navigation-4-container portfolio-site-header"
-      data-hero-hidden={pathname === "/" && !pastHero}
+      data-brand-name-hidden={pathname === "/" && !pastHero}
     >
       <div
         className="cf-navigation-2-bar w-nav"

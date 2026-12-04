@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ComponentProps } from "react";
+import Link from "next/link";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ComponentProps, type ReactNode } from "react";
 import { PortfolioImage } from "./portfolio/PortfolioImage";
 import styles from "./taped-portrait-notes.module.css";
 
@@ -9,10 +10,9 @@ const directions: Record<string, [number, number]> = {
   ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1],
 };
 
-function StickyNote({ label, bringForward, onMove }: {
+function StickyNote({ label, bringForward }: {
   label: string;
   bringForward: (note: HTMLButtonElement) => void;
-  onMove: () => void;
 }) {
   const ref = useRef<HTMLButtonElement>(null);
   const position = useRef({ x: 0, y: 0 });
@@ -77,7 +77,6 @@ function StickyNote({ label, bringForward, onMove }: {
     if (!current || current.id !== event.pointerId) return;
     const dx = event.clientX - current.x;
     const dy = event.clientY - current.y;
-    if (Math.hypot(dx, dy) > 3) onMove();
     place(event.currentTarget, current.left + dx, current.top + dy, .25);
     const dt = Math.max(8, event.timeStamp - current.time);
     current.vx = (event.clientX - current.lastX) / dt;
@@ -136,7 +135,6 @@ function StickyNote({ label, bringForward, onMove }: {
     bringForward(event.currentTarget);
     const [x, y] = direction;
     place(event.currentTarget, position.current.x + x * 16, position.current.y + y * 16);
-    onMove();
   }
 
   return (
@@ -167,41 +165,36 @@ function StickyNote({ label, bringForward, onMove }: {
 const portraitImage: ComponentProps<typeof PortfolioImage> = {
   src: "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG",
   loading: "eager",
-  sizes: "(max-width: 760px) 52vw, (max-width: 1500px) 32vw, 480px",
+  sizes: "(max-width: 767px) 52vw, (max-width: 1500px) 32vw, 480px",
   alt: "Portrait of Vivianna Mo",
   srcSet: "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-2000.jpg 2000w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG 2536w",
 };
 
-export function TapedPortraitNotes({ layout = "about" }: { layout?: "home" | "about" }) {
-  const [moved, setMoved] = useState(false);
+export function TapedPortraitNotes({ layout = "about", children }: {
+  layout?: "home" | "about";
+  children?: ReactNode;
+}) {
   const layer = useRef(2);
 
   return (
     <section className={styles.workspace} data-layout={layout} aria-label={layout === "home" ? "Portrait and sticky notes" : "About workspace"}>
       <figure className={styles.portrait}>
-        <div className={styles.frame}>
-          <PortfolioImage {...portraitImage} />
-        </div>
-        <figcaption className={styles.dragHint} data-moved={moved} aria-hidden="true">
-          Interactive! Drag me!
-        </figcaption>
+        {layout === "home" ? (
+          <Link href="/about" className={`${styles.frame} ${styles.portraitLink}`} aria-label="About Vivianna Mo">
+            <PortfolioImage {...portraitImage} />
+          </Link>
+        ) : (
+          <div className={styles.frame}>
+            <PortfolioImage {...portraitImage} />
+          </div>
+        )}
       </figure>
-      <div className={styles.hints} data-moved={moved} aria-hidden="true">
-        <div className={styles.moveHint}>Try moving us!</div>
-        <svg className={styles.moveArrow} viewBox="0 0 34 30">
-          <path className={styles.dottedCurve} d="M2 3c13-3 22 4 22 19" />
-          <path d="m18 21 6 6 7-7" />
-        </svg>
-        <svg className={styles.secondaryHint} viewBox="0 0 960 470" preserveAspectRatio="none">
-          <path d="M847 371 Q812 408 782 367 M783 377 L781 366 792 371" />
-        </svg>
-      </div>
+      {children}
       {notes.map((label) => (
         <StickyNote
           key={label}
           label={label}
           bringForward={(note) => { note.style.zIndex = String(++layer.current); }}
-          onMove={() => setMoved(true)}
         />
       ))}
     </section>
