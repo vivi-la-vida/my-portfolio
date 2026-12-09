@@ -13,7 +13,7 @@ export default function ResumePage() {
         <div className={styles.titleRow}>
           <h1><span className={styles.printName}>Vivianna Mo · </span>Resume</h1>
           <div className={styles.download}>
-            <SketchButton href="/vivianna-mo-resume.pdf" download="Vivianna-Mo-Resume.pdf">Download PDF ↗</SketchButton>
+            <SketchButton href={`${process.env.NEXT_PUBLIC_PAGES_BASE_PATH ?? ""}/vivianna-mo-resume.pdf`} download="Vivianna-Mo-Resume.pdf">Download PDF ↗</SketchButton>
           </div>
         </div>
         <p className={styles.summary}>{summary}</p>
