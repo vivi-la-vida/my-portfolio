@@ -1,12 +1,10 @@
 import { SocialLinks } from "@/components/portfolio/SocialLinks";
-import { ContactDraftForm } from "./ContactDraftForm";
 import styles from "../home.module.css";
 
 export function TeaChatSection() {
   return (
     <section className={styles.tea} aria-labelledby="tea-chat-heading">
-      <ContactDraftForm />
-      <div className={styles.postcardSocials}>
+      <div>
         <h2 id="tea-chat-heading">
           <span className={styles.visuallyHidden}>Tea Chat</span>
           <span className={styles.teaTitle} aria-hidden="true">
@@ -16,8 +14,17 @@ export function TeaChatSection() {
             </svg>
           </span>
         </h2>
-        <p>Feel free to reach out and get in touch! Always happy to chat, whether it&apos;s about games, journaling, or what food you like~</p>
+        <p>Feel free to reach out and get in touch! Always happy to chat, whether it&apos;s about games, journaling, or what food you&nbsp;like~</p>
+      </div>
+      <div className={styles.socialNote}>
         <SocialLinks className={styles.stamps} />
+        <div className={styles.messageCallout}>
+          <svg viewBox="0 0 52 62" aria-hidden="true">
+            <path d="M49 59C21 60 7 39 9 7" strokeDasharray="1 5" />
+            <path d="m2 14 7-11 8 10" />
+          </svg>
+          <span>Send a message!</span>
+        </div>
       </div>
     </section>
   );
