@@ -13,6 +13,19 @@ export function ProjectHeroOverview({ project }: { project: ProjectCaseStudy }) 
         <p>{subtitle}</p>
         {liveSite && <a href={liveSite.href} className={styles.liveSite}>{liveSite.label}</a>}
       </header>
+      <figure className={styles.heroImage}>
+        <PortfolioImage
+          src={heroImage.src}
+          alt={heroImage.alt}
+          srcSet={heroImage.srcSet}
+          sizes="(max-width: 680px) 90vw, 500px"
+          fetchPriority="high"
+        />
+      </figure>
+      <section id="overview" className={styles.overview}>
+        <h2>Overview</h2>
+        <p>{overview}</p>
+      </section>
       <div className={styles.metadata}>
         <dl>
           {metadata.map(([label, value]) => (
@@ -26,19 +39,6 @@ export function ProjectHeroOverview({ project }: { project: ProjectCaseStudy }) 
           {tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>}
       </div>
-      <section id="overview" className={styles.overview}>
-        <h2>Overview</h2>
-        <p>{overview}</p>
-      </section>
-      <figure className={styles.heroImage}>
-        <PortfolioImage
-          src={heroImage.src}
-          alt={heroImage.alt}
-          srcSet={heroImage.srcSet}
-          sizes="(max-width: 680px) 90vw, 500px"
-          fetchPriority="high"
-        />
-      </figure>
     </div>
   );
 }

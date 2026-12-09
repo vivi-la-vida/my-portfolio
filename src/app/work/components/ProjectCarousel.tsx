@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ProjectImage } from "../data/types";
+import { ProjectImageDialog } from "./ProjectImageDialog";
 import styles from "./case-study.module.css";
 
 const advanceDelay = 3600;
@@ -178,26 +179,15 @@ export function ProjectCarousel({ images }: { images: ProjectImage[] }) {
           <button type="button" key={index} className={styles.dot} aria-label={"Show slide " + (index + 1)} aria-current={index === active ? "true" : undefined} onClick={() => go(index)} />
         ))}
       </div>}
-      <dialog
-        ref={dialog}
-        className={styles.highlightDialog}
-        aria-label="Enlarged project highlight"
+      <ProjectImageDialog
+        dialog={dialog}
+        image={selected}
+        label="Enlarged project highlight"
         onClose={() => {
           setSelected(null);
           opener.current?.focus({ preventScroll: true });
         }}
-        onClick={(event) => {
-          if (event.target === dialog.current) dialog.current?.close();
-        }}
-      >
-        <button type="button" className={styles.closeHighlight} onClick={() => dialog.current?.close()}>Close</button>
-        {selected && (
-          <figure>
-            <PortfolioImage src={selected.src} alt={selected.caption ? selected.alt : ""} srcSet={selected.srcSet} sizes="92vw" />
-            {(selected.caption || selected.alt) && <figcaption>{selected.caption || selected.alt}</figcaption>}
-          </figure>
-        )}
-      </dialog>
+      />
     </section>
   );
 }
