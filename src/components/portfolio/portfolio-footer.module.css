@@ -46,9 +46,9 @@
   rotate: -5deg;
 }
 
-.discord { position: relative; }
+.copyContact { position: relative; }
 
-.discordStatus {
+.copyStatus {
   position: absolute;
   z-index: 1;
   left: 50%;
@@ -64,7 +64,7 @@
   user-select: text;
 }
 
-.discordStatus:empty { opacity: 0; pointer-events: none; }
+.copyStatus:empty { opacity: 0; pointer-events: none; }
 
 .brand {
   justify-self: center;

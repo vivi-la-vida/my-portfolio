@@ -108,17 +108,20 @@ export function PhotoStack({ title, images }: { title: string; images: Artwork[]
     if (!dialog.current?.open || closing.current) return;
     closing.current = true;
 
+    const animations: Animation[] = [];
     if (trigger.current && prefersMotion()) {
       const target = trigger.current.getBoundingClientRect();
       const cards = photos.current.filter(
         (photo, index): photo is HTMLLIElement => photo !== null && index !== selected,
       );
       const visibleCards = preview.current ? [...cards, preview.current] : cards;
-      const animations = visibleCards.map((photo) => photoMotion(photo, target, true));
+      animations.push(...visibleCards.map((photo) => photoMotion(photo, target, true)));
       await Promise.allSettled(animations.map((animation) => animation.finished));
     }
 
     dialog.current?.close();
+    // The dialog reuses these cards on reopening. Release the filled close styles once hidden.
+    animations.forEach((animation) => animation.cancel());
   }
 
   return (
