@@ -164,7 +164,11 @@ export function PhotoStack({ title, images }: { title: string; images: Artwork[]
         }}
         onClick={(event) => {
           if (event.target instanceof Element && !event.target.closest("button, a, figure")) {
-            void closeStack();
+            if (previewing) {
+              showGallery();
+            } else {
+              void closeStack();
+            }
           }
         }}
         onKeyDown={(event) => {

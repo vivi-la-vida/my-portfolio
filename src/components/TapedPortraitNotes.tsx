@@ -163,11 +163,9 @@ function StickyNote({ label, bringForward }: {
 }
 
 const portraitImage: ComponentProps<typeof PortfolioImage> = {
-  src: "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG",
+  src: "/images/portrait.webp",
   loading: "eager",
-  sizes: "(max-width: 767px) 52vw, (max-width: 1500px) 32vw, 480px",
   alt: "Portrait of Vivianna Mo",
-  srcSet: "https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-500.jpg 500w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-800.jpg 800w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1080.jpg 1080w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-1600.jpg 1600w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391-p-2000.jpg 2000w, https://cdn.prod.website-files.com/67097c8973b17c9359b39d03/6712dbe6c47755a6db0097df_IMG_1391.JPG 2536w",
 };
 
 export function TapedPortraitNotes({ layout = "about", children }: {
