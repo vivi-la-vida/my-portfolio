@@ -1,12 +1,18 @@
 import { PortfolioImage } from "@/components/portfolio/PortfolioImage";
 import type { ContentBlock, ProcessSection, ProjectImage } from "../data/types";
+import { ExpandableProjectImage } from "./ExpandableProjectImage";
 import styles from "./case-study.module.css";
 
-function Media({ image, sizes = "(max-width: 850px) 90vw, 780px" }: { image: ProjectImage; sizes?: string }) {
+function Media({ image, sizes = "(max-width: 850px) 90vw, 780px", expandable = false }: {
+  image: ProjectImage;
+  sizes?: string;
+  expandable?: boolean;
+}) {
   const { src, alt, srcSet, caption, width, height } = image;
+  const photo = <PortfolioImage src={src} alt={expandable ? "" : alt} srcSet={srcSet} sizes={sizes} width={width} height={height} loading="lazy" />;
   return (
     <figure className={styles.media}>
-      <PortfolioImage src={src} alt={alt} srcSet={srcSet} sizes={sizes} width={width} height={height} loading="lazy" />
+      {expandable ? <ExpandableProjectImage image={image}>{photo}</ExpandableProjectImage> : photo}
       {caption && <figcaption>{caption}</figcaption>}
     </figure>
   );
@@ -53,7 +59,7 @@ function renderBlock(block: ContentBlock) {
                 )}
                 {images?.length ? (
                   <div className={styles.bentoImages} data-paired={images.length > 1}>
-                    {images.map((image) => <Media key={image.src} image={image} />)}
+                    {images.map((image) => <Media key={image.src} image={image} expandable />)}
                   </div>
                 ) : null}
               </div>
