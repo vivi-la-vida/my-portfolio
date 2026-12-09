@@ -1,4 +1,5 @@
 :root {
+  --portfolio-content-width: min(100% - clamp(2rem, 8vw, 8rem), 90rem);
   --portfolio-header-height: 6rem;
   scroll-padding-top: var(--portfolio-header-height);
   --color-bg-paper: #faf7f2;
@@ -123,15 +124,44 @@ a:hover,
   background: var(--color-bg-paper);
 }
 
-.portfolio-site-header[data-hero-hidden="true"]:not(:focus-within) {
+.portfolio-site-header .portfolio-brand-name {
+  transition: opacity 260ms ease, translate 320ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.portfolio-site-header[data-brand-name-hidden="true"] .portfolio-brand-name {
   opacity: 0;
-  pointer-events: none;
+  translate: 0 .35rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-site-header .portfolio-brand-name {
+    transition: none;
+    translate: none;
+  }
 }
 
 .portfolio-site-header .cf-navigation-2-bar {
-  width: min(95%, 1340px);
+  width: var(--portfolio-content-width);
   margin-inline: auto;
-  padding-block: .4rem;
+  padding: .4rem 0;
+}
+
+.portfolio-site-header:has(+ #main-content > #blog-header-2) .cf-navigation-2-bar {
+  --works-page-gutter: 2rem;
+  --works-gallery-inset: 20px;
+  width: calc(min(100% - 2 * var(--works-page-gutter), 80rem) - 2 * var(--works-gallery-inset));
+}
+
+@media (max-width: 991px) {
+  .portfolio-site-header:has(+ #main-content > #blog-header-2) .cf-navigation-2-bar {
+    --works-gallery-inset: 4px;
+  }
+}
+
+@media (max-width: 479px) {
+  .portfolio-site-header:has(+ #main-content > #blog-header-2) .cf-navigation-2-bar {
+    --works-gallery-inset: 0px;
+  }
 }
 
 .rl_section_header62,
@@ -207,7 +237,6 @@ footer.footer {
 .rl_navbar1_menu.scribble-nav {
   position: relative;
   gap: 1.5rem;
-  margin-inline-end: .75rem;
   overflow: visible;
   background-color: transparent;
 }
@@ -244,6 +273,10 @@ footer.footer {
   width: auto;
   white-space: nowrap;
   text-decoration: none;
+}
+
+@media (min-width: 768px) {
+  .portfolio-site-header .scribble-nav-link:last-of-type { padding-inline-end: 0; }
 }
 
 .sysf-card.sysf-card-box {
@@ -376,6 +409,9 @@ footer.footer {
 }
 
 @media (max-width: 767px) {
+  .portfolio-site-header:has(+ #main-content > #blog-header-2) .cf-navigation-2-bar {
+    --works-page-gutter: 1rem;
+  }
   .footer-wrapper-three .footer-block-three {
     flex-wrap: wrap;
     justify-content: center;

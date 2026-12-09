@@ -1,4 +1,4 @@
-import { DiscordContact } from "./DiscordContact";
+import { CopyContact } from "./CopyContact";
 import { contactEmail } from "./links";
 
 const socials: { label: string; href?: string; icon: string }[] = [
@@ -8,16 +8,23 @@ const socials: { label: string; href?: string; icon: string }[] = [
   { label: "Instagram", href: "https://www.instagram.com/vvnanamo", icon: "M7 3h10q4 0 4 4v10q0 4-4 4H7q-4 0-4-4V7q0-4 4-4zm9 9a4 4 0 1 1-8 0 4 4 0 1 1 8 0zm1.6-5.5h.1" },
 ];
 
-export function SocialLinks({ className }: { className: string }) {
+export function SocialLinks({ className, copyEmail = false }: { className: string; copyEmail?: boolean }) {
   return (
     <ul className={className} aria-label="Social and contact">
       {socials.map(({ label, href, icon }) => {
         const mark = <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>;
+        if (copyEmail && label === "Email") {
+          return (
+            <li key={label}>
+              <CopyContact label={label} value={contactEmail} copyLabel="Copy email address">{mark}</CopyContact>
+            </li>
+          );
+        }
         return (
           <li key={label}>
             {href
               ? <a href={href} aria-label={label} title={label}>{mark}</a>
-              : <DiscordContact>{mark}</DiscordContact>}
+              : <CopyContact label={label} value="vivilavida" copyLabel="Copy Discord username">{mark}</CopyContact>}
           </li>
         );
       })}

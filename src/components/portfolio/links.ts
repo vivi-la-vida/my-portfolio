@@ -6,4 +6,4 @@ export const portfolioLinks = [
   { href: "/resume", label: "Resume" },
 ];
 
-export const contactEmail = "vkm9594@nyu.edu";
+export const contactEmail = "vivianna.mo@nyu.edu";
